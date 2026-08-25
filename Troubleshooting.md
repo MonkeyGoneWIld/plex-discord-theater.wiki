@@ -1,0 +1,279 @@
+# Troubleshooting
+
+Grouped by where the problem shows up. Start with the section that matches what
+you are seeing.
+
+**Before anything else**, two commands answer most questions:
+
+```bash
+docker compose ps
+docker compose logs | grep Config
+```
+
+The first tells you whether the container is healthy. The second tells you which
+integrations are actually on.
+
+---
+
+## Setup and startup
+
+### The container will not start
+
+Check the logs:
+
+```bash
+docker compose logs --tail 50
+```
+
+**"Missing required environment variable: X"** — exactly what it says. All six
+of `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `PLEX_URL`, `PLEX_TOKEN`,
+`REDIRECT_URI` and `ALLOWED_ORIGINS` must be set. See
+[Configuration Reference](Configuration-Reference#required).
+
+**Port already in use** — something else holds port 3000. Change the published
+port in `docker-compose.yml`.
+
+**Build fails compiling a native module** — the build needs to compile
+`better-sqlite3`. Make sure Docker has enough memory allocated, and retry.
+
+### The container is `unhealthy`
+
+The health check probes Plex, so `unhealthy` means the container cannot reach
+your Plex server. Almost always `PLEX_URL`.
+
+Test from inside the container:
+
+```bash
+docker compose exec plex-discord-theater wget -qO- "$PLEX_URL/identity?X-Plex-Token=$PLEX_TOKEN"
+```
+
+XML back means it works. Anything else, re-read
+[Plex Setup](Plex-Setup#setting-plex_url) — and remember `localhost` inside a
+container is the container itself.
+
+---
+
+## Discord
+
+### The Activity does not appear in the rocket menu
+
+Work through these in order:
+
+1. **Are you in a voice channel?** Activities only appear there.
+2. **Does the server have fewer than 25 members?** An unverified app is limited
+   to servers under 25 members. See
+   [the 25-member limit](Discord-Application-Setup#the-25-member-limit).
+3. **Are you an app tester?** Anyone not on the developer team must be added
+   under **App Testers** and must accept the invitation. See
+   [Adding app testers](Discord-Application-Setup#adding-app-testers).
+4. **Are Activities enabled?** **Activities → Settings** in the Developer Portal.
+5. **Is the URL mapping set?** Same page — a mapping from `/` to your host.
+
+### "Failed to connect to Discord"
+
+You opened the URL directly in a browser instead of launching it as an Activity
+from a voice channel. The Discord SDK is only available inside the Activity
+iframe.
+
+### The Activity loads a blank page
+
+Usually a mismatch between `REDIRECT_URI` / `ALLOWED_ORIGINS` and the URL
+mapping in the Developer Portal. All three must be the same address, including
+`https://` and without a trailing slash.
+
+Open the browser console inside the Activity (`Ctrl+Shift+I` in the Discord
+desktop app) and look for CORS or CSP errors.
+
+### The Activity worked yesterday and does not today
+
+If you use a temporary Cloudflare Tunnel, the address changed. Update the URL
+mapping in the Developer Portal, or switch to a
+[named tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/get-started/create-local-tunnel/).
+
+---
+
+## Library and browsing
+
+### The library is empty
+
+1. Check `PLEX_URL` and `PLEX_TOKEN`.
+2. Confirm the container can reach Plex (see
+   [unhealthy](#the-container-is-unhealthy) above).
+3. Confirm the token is a **server** token, not an account token.
+
+### Detail pages are blank for titles I do not own
+
+Set `PLEX_ACCOUNT_TOKEN`. The Plex cloud rejects the server token, so Discover
+results appear but their details cannot be fetched. See
+[Plex Setup](Plex-Setup#getting-plex_account_token).
+
+### No ratings
+
+Set `MDBLIST_API_KEY`.
+
+### Collection rows only show films I already own
+
+Set `TMDB_API_KEY`. Without it the row is built from your library alone.
+
+### No "More Like This" row
+
+Same — `TMDB_API_KEY`.
+
+### Missing episodes are numbered oddly
+
+Set `TVDB_API_KEY` so the list uses the same source Sonarr does. See
+[Optional Integrations](Optional-Integrations#tvdb--accurate-missing-episode-lists).
+
+### No Request button
+
+Set both `SEERR_URL` and `PLEX_ACCOUNT_TOKEN`. Either alone is not enough.
+
+---
+
+## Playback
+
+### Video will not play
+
+1. **Can Plex transcode it?** Try the same title in Plex Web with a forced
+   quality change. If Plex cannot transcode it, this cannot either.
+2. **Is the transcoder overloaded?** Check the Plex dashboard. "Transcode
+   (throttled)" or a pinned CPU means your hardware is the limit — see
+   [Requirements](Requirements#hardware-honestly).
+3. **Check the browser console** inside the Activity for HLS errors.
+4. **Check the server logs** for `[HLS]` lines.
+
+### Playback stutters or buffers constantly
+
+Almost always bandwidth. Each viewer gets their own stream at roughly
+`VIDEO_BITRATE_KBPS`.
+
+- Lower it: `VIDEO_BITRATE_KBPS=6000` roughly halves per-viewer usage.
+- Or set up the [VPS Relay](VPS-Relay), which is the real fix for rooms above
+  three or four people.
+
+### Buffering when the host changes
+
+A few seconds is normal — the incoming stream owner's buffer has to fill.
+
+If it lasts much longer, the incoming host likely had very little buffered at
+the moment of handover. The client watches for a genuinely wedged playhead and
+restarts its loader automatically, so this should recover on its own. Persistent
+cases are worth reporting with logs.
+
+### No Skip Intro, Skip Credits, or preview thumbnails
+
+Plex has not generated the underlying data. In Plex:
+
+- **Library → Edit → Advanced → Detect intros and credits**
+- **Library → Edit → Advanced → Generate video preview thumbnails**
+
+Both run as background tasks and take a while on a large library.
+
+### Preview thumbnails are slow on a very long film
+
+Expected, and harmless. Preview data for a six-hour video can be tens of
+megabytes. It downloads in the background and deliberately yields to video
+whenever the playback buffer runs low, so it finishes later rather than
+interrupting the stream.
+
+### Subtitles are out of sync
+
+Use the **subtitle offset** control in the player bar. It shifts them live.
+
+### Subtitle formatting tags appear on screen
+
+Fixed — markup in sidecar subtitles is stripped. If you still see tags, you are
+on an older build; rebuild with `docker compose up -d --build`.
+
+---
+
+## Room and sync
+
+### Stuck on "Reconnecting…"
+
+The room WebSocket dropped. Playback continues locally while it retries.
+
+If it never reconnects, your reverse proxy is probably not passing WebSocket
+upgrades. See the nginx snippet in
+[Installation](Installation#a-reverse-proxy) — `Upgrade` and `Connection`
+headers must be forwarded.
+
+### "Session expired"
+
+The server restarted. Close and reopen the Activity.
+
+### "Unknown instance"
+
+Discord's Activity registration went stale after inactivity. Close and reopen
+the Activity.
+
+If it happens repeatedly, another party may be claiming the same channel
+registration — check whether the same channel is being used by two instances.
+
+### People see different positions
+
+Small drift is normal and self-corrects. Large drift usually means one viewer's
+stream is starved — check their bandwidth, and see
+[stutters](#playback-stutters-or-buffers-constantly).
+
+---
+
+## VPS relay
+
+### Segments return 403
+
+Verify `VPS_RELAY_KEY` matches on both sides, and that Cloudflare allows the
+VPS IP.
+
+### Segments return 502
+
+The VPS cannot reach the Activity backend. Check DNS, firewall and proxy
+settings.
+
+### Playback stutters through the relay
+
+nginx must proxy segments **through the Activity backend**, not directly to
+Plex.
+
+### Discord blocks relay segments
+
+Add the `/theater` URL mapping in the Discord Developer Portal. See
+[Discord Application Setup](Discord-Application-Setup#4-add-the-url-mappings).
+
+---
+
+## Getting logs
+
+Diagnostic logs are written to `/data/logs`, with Plex and session tokens
+redacted automatically.
+
+```bash
+docker cp plex-discord-theater:/data/logs ./logs
+```
+
+Both server events and connected clients' player events land in the same file,
+so a stream that died can be reconstructed after the container logs have rolled
+away.
+
+For a specific playback problem, turn on verbose logging temporarily:
+
+```env
+DEBUG=1
+```
+
+Then reproduce the problem and turn it off again — it produces roughly five
+times the log volume.
+
+---
+
+## Still stuck?
+
+Open an issue with:
+
+- What you expected and what happened
+- Relevant lines from `docker compose logs`
+- The `[Config]` line, so it is clear what is enabled
+- Your browser and platform (desktop app, browser, phone)
+
+Please redact anything that looks like a token, even though the log writer
+redacts the ones it knows about.

@@ -1,0 +1,141 @@
+# Plex Setup
+
+What Plex needs to have configured, and how to get the tokens.
+
+---
+
+## The three Plex credentials
+
+This project can use up to three different Plex credentials. Only the first is
+required, and they are genuinely different things — mixing them up is a common
+cause of "Discover pages are blank".
+
+| Credential | Whose | Required? | What it does |
+|---|---|---|---|
+| `PLEX_TOKEN` | Server owner | **Yes** | Browses your library and starts streams for the room |
+| `PLEX_ACCOUNT_TOKEN` | Server owner | No | Fetches Plex Discover details for titles you do *not* own, and signs in to Seerr |
+| Per-user linked token | Each viewer | No | Syncs that person's own progress, watched status and Watchlist |
+
+### Why two owner tokens?
+
+`PLEX_TOKEN` is a **server** token. The Plex *cloud* rejects it. So if you only
+set `PLEX_TOKEN`, searching Plex Discover returns results, but opening one shows
+an empty detail page — there is no summary, no cast, nothing.
+
+`PLEX_ACCOUNT_TOKEN` is an **account** token from plex.tv, which the cloud
+accepts. Set both and everything works.
+
+---
+
+## Getting `PLEX_TOKEN`
+
+Follow Plex's own guide:
+[Finding an authentication token / X-Plex-Token](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/).
+
+The short version:
+
+1. Open any item in Plex Web.
+2. Click the **⋯** menu → **Get Info** → **View XML**.
+3. Look at the URL of the page that opens. The `X-Plex-Token=` query parameter
+   at the end is your token.
+
+> [!WARNING]
+> This token grants full access to your Plex server. Keep it in `.env`, never in
+> a screenshot, an issue, or a commit.
+
+## Getting `PLEX_ACCOUNT_TOKEN`
+
+1. Open [app.plex.tv](https://app.plex.tv) and sign in.
+2. Open your browser's developer tools → **Network** tab.
+3. Click around — open any title.
+4. Find any request to a `plex.tv` address and read its `X-Plex-Token` query
+   parameter.
+
+That is your account token. It is different from the server token above even
+though it looks the same.
+
+---
+
+## Setting `PLEX_URL`
+
+This is the address the **container** uses to reach Plex, which is not
+necessarily the address *you* use.
+
+| Your setup | Use |
+|---|---|
+| Plex on another machine | Its LAN address — `http://192.168.1.50:32400` |
+| Plex in Docker on the same host | The Plex container name — `http://plex:32400` — if they share a network |
+| Plex on the same host, not in Docker | `http://host.docker.internal:32400`, or the host's LAN address |
+
+> [!IMPORTANT]
+> **Do not use `http://localhost:32400`.** Inside the container, `localhost`
+> means the Activity container itself, not your Plex server. This is the single
+> most common cause of an empty library.
+
+Test it from inside the container once running:
+
+```bash
+docker compose exec plex-discord-theater wget -qO- "$PLEX_URL/identity?X-Plex-Token=$PLEX_TOKEN"
+```
+
+XML back means the address works.
+
+---
+
+## Plex settings that matter
+
+### Transcoding must work
+
+The Activity streams HLS to browsers, which means Plex transcodes. Check
+**Settings → Transcoder** on your Plex server.
+
+If you have a Plex Pass and supported hardware, enable **Use hardware
+acceleration when available**. Without it a single 1080p transcode can occupy
+several CPU cores.
+
+### Intro and credit markers
+
+**Skip Intro** and **Skip Credits** buttons only appear if Plex has detected
+markers for that episode.
+
+- **Settings → Library → Generate intro video markers** — set to run for your
+  libraries.
+- Marker detection runs as a background task and takes a while on a large
+  library. The buttons appear as it completes.
+
+### Preview thumbnails
+
+The images that appear when you drag the scrub bar come from Plex's **video
+preview thumbnails**.
+
+- **Settings → Library → Generate video preview thumbnails.**
+- This is expensive to generate and consumes disk space, but it is what makes
+  scrubbing usable.
+- Without it, scrubbing still works — you just get no preview images.
+
+> **Note on long films.** Preview data for a six-hour video can run to tens of
+> megabytes. The client streams it in the background and yields to video whenever
+> the playback buffer runs low, so it will not interrupt your stream — it simply
+> finishes loading a bit later.
+
+---
+
+## Checking it worked
+
+Start the stack ([Installation](Installation)) and run:
+
+```bash
+docker compose logs | grep Config
+```
+
+You should see a line showing which integrations are active. Then open the
+Activity — if the home screen shows your libraries, Plex is wired up correctly.
+
+If the library is empty, go to
+[Troubleshooting](Troubleshooting#the-library-is-empty).
+
+---
+
+## Next
+
+→ [Installation](Installation) · [Configuration Reference](Configuration-Reference)

@@ -1,0 +1,130 @@
+# Updating and Backups
+
+---
+
+## Updating
+
+```bash
+cd plex-discord-theater
+git pull
+docker compose up -d --build
+```
+
+`--build` matters: the Discord Application ID is compiled into the browser
+bundle, so a plain restart can serve a stale client.
+
+Then confirm it came back:
+
+```bash
+docker compose ps
+docker compose logs | grep Config
+```
+
+### After an update
+
+Ask everyone to **close and reopen the Activity**. Sessions do not survive a
+server restart, and they will otherwise see "Session expired" mid-browse.
+
+### If an update breaks something
+
+Roll back to the previous release tag:
+
+```bash
+git checkout v1.0.0
+docker compose up -d --build
+```
+
+Your data is in a Docker volume and is not touched by this.
+
+---
+
+## What persists
+
+Everything lives in SQLite under the container's data volume:
+
+| Data | Notes |
+|---|---|
+| Sessions | Short-lived; lost on restart, which is fine |
+| Room and instance registrations | Rebuilt as people rejoin |
+| Local watch history | For users who have **not** linked a Plex account |
+| Linked Plex account tokens | **Encrypted at rest** |
+| Artwork cache | Regenerates itself; safe to lose |
+
+This survives container rebuilds. It does not survive deleting the volume.
+
+---
+
+## Backups
+
+The thing genuinely worth backing up is **linked account records and local watch
+history**. Everything else regenerates.
+
+```bash
+docker compose stop
+docker run --rm -v plex-discord-theater_data:/data -v "$PWD:/backup" \
+  alpine tar czf /backup/theater-data.tar.gz -C /data .
+docker compose start
+```
+
+Adjust the volume name to match your `docker-compose.yml`.
+
+### Restoring
+
+```bash
+docker compose stop
+docker run --rm -v plex-discord-theater_data:/data -v "$PWD:/backup" \
+  alpine sh -c "rm -rf /data/* && tar xzf /backup/theater-data.tar.gz -C /data"
+docker compose start
+```
+
+### Back up `.env` too
+
+It holds your Discord secret and Plex tokens. Keep a copy somewhere safe and
+**not** in the repository.
+
+> [!IMPORTANT]
+> If `PLEX_LINK_SECRET` is unset, linked Plex tokens are encrypted with
+> `DISCORD_CLIENT_SECRET`. Restoring a backup after rotating that secret leaves
+> every linked account undecryptable, and users must relink. Set
+> [`PLEX_LINK_SECRET`](Configuration-Reference#plex_link_secret) explicitly and
+> keep it with your backups.
+
+---
+
+## Housekeeping
+
+### Logs
+
+Rotated at 64 MB and kept for 7 days by default. Tune with `LOG_MAX_FILE_MB` and
+`LOG_RETENTION_DAYS`.
+
+Pull them out with:
+
+```bash
+docker cp plex-discord-theater:/data/logs ./logs
+```
+
+### Artwork cache
+
+Capped at 500 MB by default (`THUMB_CACHE_MAX_MB`). It manages itself; deleting
+it just means posters reload once.
+
+### Checking disk use
+
+```bash
+docker system df -v | grep plex-discord-theater
+```
+
+---
+
+## Moving to another machine
+
+1. Back up the data volume, as above.
+2. Copy `.env` across.
+3. Clone the repository on the new host.
+4. Restore the volume.
+5. `docker compose up -d --build`.
+6. Repoint DNS or your tunnel at the new host.
+
+If the public address changes, update the URL mapping in the Discord Developer
+Portal and both `REDIRECT_URI` and `ALLOWED_ORIGINS`.
