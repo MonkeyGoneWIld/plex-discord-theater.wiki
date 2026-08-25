@@ -15,7 +15,18 @@ launch.
 - [Plex Setup](Plex-Setup) done, and you have your **`PLEX_TOKEN`**
 - A public HTTPS address pointing at the machine that will run this
 
-## 2. Get the code
+## 2. Choose how to run it
+
+**Use the published image** — the usual choice, and the one Portainer and Dockge
+users want. Nothing to clone; the compose file in the
+[README](https://github.com/MonkeyGoneWIld/plex-discord-theater#3-deploy) is
+complete and sets every value inline.
+
+```yaml
+image: ghcr.io/monkeygonewild/plex-discord-theater:latest
+```
+
+**Or build from source**, which is what the rest of this page assumes:
 
 ```bash
 git clone https://github.com/MonkeyGoneWIld/plex-discord-theater.git
@@ -156,11 +167,9 @@ GitHub Packages:
 docker pull ghcr.io/monkeygonewild/plex-discord-theater:1.0.0
 ```
 
-> [!IMPORTANT]
-> The Discord Application ID is compiled into the browser bundle at **build**
-> time, so the published image is built for one specific Discord application. If
-> it is not yours, build from source instead — which is what
-> `docker compose up --build` above does.
+The image is generic. Your `DISCORD_CLIENT_ID` is injected into the page by the
+server at request time, so the same image works for every deployment — fill in
+`.env` exactly as above and start it without `--build`.
 
 ---
 

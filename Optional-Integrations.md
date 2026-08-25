@@ -134,5 +134,4 @@ docker compose up -d
 docker compose logs | grep Config
 ```
 
-Most take effect on restart. `DISCORD_CLIENT_ID` is the exception — it is
-compiled into the browser bundle and needs `--build`.
+All of these take effect on restart.

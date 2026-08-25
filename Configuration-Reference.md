@@ -19,11 +19,11 @@ These six must be set or the server refuses to start.
 Your Discord Application ID, from **General Information** in the Developer
 Portal.
 
-Not a secret — it is compiled into the browser bundle every viewer downloads.
+Not a secret — it is served to every viewer's browser.
 
-> [!IMPORTANT]
-> This is read at **build** time by the client bundler, not at runtime. Changing
-> it requires a rebuild: `docker compose up -d --build`.
+Read at **runtime**: the server injects it into the page on each request. A
+restart is enough to change it, and one container image works for any
+deployment.
 
 ### `DISCORD_CLIENT_SECRET`
 

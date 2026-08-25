@@ -17,8 +17,8 @@ that applies until the app is verified.
    `DISCORD_CLIENT_ID`.
 
 > **Is the Application ID a secret?** No. It appears in every OAuth URL and is
-> compiled into the browser bundle that every viewer downloads. Treat it as
-> public. The **Client Secret** below *is* a secret.
+> served to every viewer's browser. Treat it as public. The **Client Secret**
+> below *is* a secret.
 
 ## 2. Get the Client Secret
 

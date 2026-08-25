@@ -104,9 +104,9 @@ No. It is an independent, self-hosted project that uses their public APIs.
 
 ### Can I use the published container image?
 
-Yes, but with a caveat: the Discord Application ID is compiled in at **build**
-time, so a published image is built for one specific Discord application. Unless
-it is yours, build from source. See
+Yes. The image is generic — the server injects your Discord Application ID into
+the page at runtime, so the same image works for any deployment. Set
+`DISCORD_CLIENT_ID` in your `.env` as usual. See
 [Installation](Installation#running-the-published-image-instead).
 
 ---

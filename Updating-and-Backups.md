@@ -10,8 +10,8 @@ git pull
 docker compose up -d --build
 ```
 
-`--build` matters: the Discord Application ID is compiled into the browser
-bundle, so a plain restart can serve a stale client.
+`--build` is what picks up the new client bundle after a `git pull`. Changing
+*configuration* needs only a restart — settings are read at runtime.
 
 Then confirm it came back:
 
