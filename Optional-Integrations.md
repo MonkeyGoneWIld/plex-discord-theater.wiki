@@ -1,6 +1,6 @@
 # Optional Integrations
 
-Five external services the Activity can use. **All optional.** Anything you do
+Optional services the Activity can use. **All optional.** Anything you do
 not configure simply hides its row, tab or button — nothing breaks.
 
 Check what is currently on:
@@ -10,7 +10,7 @@ docker compose logs | grep Config
 ```
 
 ```text
-[Config] ✓ TMDB   ✓ TVDB   ✓ Ratings   ✓ Requests   ✓ Discover   · VPS relay (P2P mode)
+[Config] ✓ TMDB   ✓ TVDB   ✓ Requests   ✓ Discover   · VPS relay (P2P mode)
 ```
 
 `✓` on, `·` off.
@@ -58,18 +58,12 @@ subscriber key does, and it goes in `TVDB_PIN`.
 
 ---
 
-## MDBList — ratings
+## Plex ratings
 
-**Variable:** `MDBLIST_API_KEY`
-**Get one:** [mdblist.com/preferences](https://mdblist.com/preferences) → API Access — free
-
-Adds IMDb, Rotten Tomatoes (both the critic Tomatometer and the Audience score)
-and TMDB ratings to detail pages.
-
-MDBList is a free aggregator. Rotten Tomatoes has no public API, so this is the
-practical way to get RT scores at all.
-
-Without a key the ratings row is hidden.
+IMDb, TMDB, Rotten Tomatoes critic and audience ratings come directly from Plex
+metadata when available. No separate ratings API key is required. Configure
+`PLEX_ACCOUNT_TOKEN` for Plex Discover titles, including search results and
+recommendations outside your library.
 
 ---
 
@@ -121,9 +115,8 @@ If you want a shortlist:
 |---|---|---|
 | **1** | `PLEX_ACCOUNT_TOKEN` | Fixes blank Discover pages; needed by Seerr anyway |
 | **2** | `TMDB_API_KEY` | Biggest visible improvement to detail pages |
-| **3** | `MDBLIST_API_KEY` | Ratings; thirty seconds to set up |
-| **4** | `SEERR_URL` | Only if you already run Seerr |
-| **5** | `TVDB_API_KEY` | Only if you run Sonarr and care about season numbering |
+| **3** | `SEERR_URL` | Only if you already run Seerr |
+| **4** | `TVDB_API_KEY` | Only if you run Sonarr and care about season numbering |
 
 ---
 

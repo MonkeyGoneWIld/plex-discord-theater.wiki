@@ -109,7 +109,9 @@ results appear but their details cannot be fetched. See
 
 ### No ratings
 
-Set `MDBLIST_API_KEY`.
+Ratings come from Plex metadata when available. For titles outside your library,
+configure `PLEX_ACCOUNT_TOKEN` and verify that Plex Discover details load. Some
+titles may not have every rating source.
 
 ### Collection rows only show films I already own
 

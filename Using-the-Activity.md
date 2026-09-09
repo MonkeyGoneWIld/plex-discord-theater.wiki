@@ -99,6 +99,20 @@ picture on a phone, rather than in the bottom bar.
 
 ---
 
+## Video zoom
+
+Open **Settings → Zoom** to choose **Original**, **Fill Screen**, **Match Width**,
+**Match Height**, **Widescreen (16:9)**, **Ultrawide (21:9)**, or **Custom Zoom**.
+Each viewer adjusts only their own picture. Preferences are saved on that device
+per movie or TV show and carry across episodes.
+
+Custom Zoom ranges from **50% to 200%**, in **5% steps**, and starts at **100%**
+when selected. On desktop, use the zoom control beside Settings or hold **Ctrl**
+while scrolling over the video. On mobile, pinch to adjust Custom Zoom; in other
+modes, pinch outward for Fill Screen or inward for Original.
+
+---
+
 ## Asking the host to pause
 
 If you need a break, use the **raised-hand icon** in the control bar, between

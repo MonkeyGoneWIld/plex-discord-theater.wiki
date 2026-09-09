@@ -80,7 +80,7 @@ docker compose logs | grep Config
 You should see something like:
 
 ```text
-[Config] ✓ TMDB   ✓ TVDB   ✓ Ratings   ✓ Requests   ✓ Discover   · VPS relay (P2P mode)
+[Config] ✓ TMDB   ✓ TVDB   ✓ Requests   ✓ Discover   · VPS relay (P2P mode)
 ```
 
 A `✓` means that integration is on, a `·` means it is not configured. Every one

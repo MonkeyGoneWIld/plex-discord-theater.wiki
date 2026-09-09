@@ -153,7 +153,6 @@ Each of these is covered in more detail in
 | `TMDB_API_KEY` | Full collection rows and "More Like This" | [TMDB API settings](https://www.themoviedb.org/settings/api) |
 | `TVDB_API_KEY` | Missing-episode lists matching Sonarr's numbering | [TheTVDB API](https://thetvdb.com/api-information) |
 | `TVDB_PIN` | Only for a subscriber TVDB key; a free project key needs none | Your TVDB account |
-| `MDBLIST_API_KEY` | IMDb, Rotten Tomatoes and TMDB ratings | [MDBList preferences](https://mdblist.com/preferences) |
 | `SEERR_URL` | The Request button | Your Overseerr / Jellyseerr URL |
 
 ---
