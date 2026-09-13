@@ -86,6 +86,12 @@ Advanced**), then right-click the server icon → **Copy Server ID**.
 Optional shared secret guarding the `/api/plex/hls/sessions` diagnostic
 endpoint, which lists active transcode sessions. Leave unset unless you need it.
 
+### `QBT_MANAGER_API_KEY`
+
+Optional shared secret for the private, read-only qBittorrent Manager API. Set
+the same value as `THEATER_API_KEY` in `plex-qbt-manager`. Leave unset to disable
+the endpoint. See [qBittorrent Manager API](qBittorrent-Manager-API).
+
 ---
 
 ## Plex extras
@@ -154,6 +160,7 @@ Each of these is covered in more detail in
 | `TVDB_API_KEY` | Missing-episode lists matching Sonarr's numbering | [TheTVDB API](https://thetvdb.com/api-information) |
 | `TVDB_PIN` | Only for a subscriber TVDB key; a free project key needs none | Your TVDB account |
 | `SEERR_URL` | The Request button | Your Overseerr / Jellyseerr URL |
+| `QBT_MANAGER_API_KEY` | Viewer-aware upload budgets and Discord pause state | Generate a long random secret |
 
 ---
 

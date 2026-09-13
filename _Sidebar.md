@@ -17,6 +17,7 @@
 **Going further**
 
 - [Optional Integrations](Optional-Integrations)
+- [qBittorrent Manager API](qBittorrent-Manager-API)
 - [VPS Relay](VPS-Relay)
 - [Updating and Backups](Updating-and-Backups)
 - [Local Development](Local-Development)

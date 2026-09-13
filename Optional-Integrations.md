@@ -107,6 +107,15 @@ This is the single most common "why is this page empty" cause.
 
 ---
 
+## qBittorrent upload manager
+
+The private manager API lets `plex-qbt-manager` account for every Theater viewer
+and use Theater's real play/pause state even while Plex keeps a transcode alive.
+Set `QBT_MANAGER_API_KEY` to enable it. See the complete
+[qBittorrent Manager API guide](qBittorrent-Manager-API).
+
+---
+
 ## Which should I actually set?
 
 If you want a shortlist:
