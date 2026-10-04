@@ -180,7 +180,7 @@ Full walkthrough: [VPS Relay](VPS-Relay).
 
 ### `THUMB_CACHE_TTL_MS` · `THUMB_CACHE_MAX_MB`
 
-Artwork cache lifetime and size cap. Defaults: 7 days, 500 MB. Raise the cap on
+Artwork cache lifetime and size cap. Defaults: 90 days, 10 GB. Raise the cap on
 a large library if you see posters reloading.
 
 ### `WARM_CACHE` · `WARM_CACHE_MAX_ITEMS` · `WARM_CACHE_DELAY_MS` · `WARM_CACHE_INTERVAL_MIN`
@@ -188,6 +188,9 @@ a large library if you see posters reloading.
 After startup the server walks your library in the background and pre-fetches
 what a detail page needs, so opening a title is a cache hit instead of several
 round trips while you look at a loading skeleton.
+
+The cache is kept in the data volume, so restarts and updates reuse it: only
+titles that changed in Plex are refreshed, plus a weekly freshness pass.
 
 It is deliberately slow — one title at a time with a pause between — so it stays
 off the critical path of a server that is also transcoding video.

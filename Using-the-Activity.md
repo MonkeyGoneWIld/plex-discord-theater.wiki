@@ -99,6 +99,34 @@ picture on a phone, rather than in the bottom bar.
 
 ---
 
+## Picture-in-picture
+
+Press **Back** in the player to keep watching in a small window while you
+browse the library.
+
+| Action | Desktop | Phone |
+|---|---|---|
+| **Move it** | Drag it to any edge | Drag it to any edge |
+| **Resize it** | Drag a corner | Pinch |
+| **Back to full player** | Double-click, or the expand button | Tap |
+| **Close it** | The **X** | The **X** |
+
+Starting another title from the library plays it in the same window.
+
+What **Back** does depends on who you are:
+
+| You are | Back |
+|---|---|
+| A viewer | Goes to picture-in-picture |
+| The host, watching alone | Goes to picture-in-picture once you have watched a quarter of the title; before that, ends the stream |
+| The host, with others watching | Asks: keep watching in picture-in-picture, or end the stream for everyone |
+| The host, title finished | Ends the stream; there's nothing left to watch |
+
+"Watched" here is time spent actually playing the title: paused time and
+skipping ahead don't count.
+
+---
+
 ## Video zoom
 
 Open **Settings → Zoom** to choose **Original**, **Fill Screen**, **Match Width**,
@@ -146,6 +174,16 @@ episode, a whole season, or the entire series.
 
 If you have [linked your Plex account](Personal-Plex-Sync), this writes through
 to *your* Plex account. If you have not, it is tracked locally for you.
+
+A title counts as watched once the credits start, or, for titles Plex has no
+credits marker for, once you pass the server's watched percentage (90% by
+default).
+
+A file that holds two episodes (S02E18-E19) plays as one: both are marked
+watched, **Next** skips past both, and the player shows both titles.
+
+To keep watch parties you join as a viewer out of your history, open
+**History settings** on the History tab and choose **Only when I host**.
 
 Linked users also get a **Watchlist** tab backed by their Plex Universal
 Watchlist, and can add or remove titles from any detail page.

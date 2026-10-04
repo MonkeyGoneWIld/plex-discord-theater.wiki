@@ -48,6 +48,7 @@ Everything lives in SQLite under the container's data volume:
 | Room and instance registrations | Rebuilt as people rejoin |
 | Local watch history | For users who have **not** linked a Plex account |
 | Linked Plex account tokens | **Encrypted at rest** |
+| Title details cache | Rebuilt by cache warming; safe to lose |
 | Artwork cache | Regenerates itself; safe to lose |
 
 This survives container rebuilds. It does not survive deleting the volume.

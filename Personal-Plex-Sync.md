@@ -35,6 +35,9 @@ Every linked participant gets progress on their own account — not just whoever
 is hosting. Four linked people watching an episode together all get that episode
 marked in their own Plex.
 
+Anyone who sets **History settings → Only when I host** gets nothing saved or
+synced from parties they join as a viewer.
+
 Unlinked people are not left out; their watched status is simply tracked locally
 by the Activity instead.
 

@@ -162,6 +162,14 @@ the moment of handover. The client watches for a genuinely wedged playhead and
 restarts its loader automatically, so this should recover on its own. Persistent
 cases are worth reporting with logs.
 
+### An episode ends before the timeline does
+
+Some files' picture stops short of the runtime Plex reports, usually by about a
+minute, during the end credits, and Plex pads the rest. The player notices when
+the padding loads, shortens the timeline to where the picture really ends, and
+ends the episode there with the next one offered. Nothing is wrong with your
+setup; the only way to get the missing seconds back is a better copy of the file.
+
 ### No Skip Intro, Skip Credits, or preview thumbnails
 
 Plex has not generated the underlying data. In Plex:

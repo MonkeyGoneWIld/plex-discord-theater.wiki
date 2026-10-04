@@ -103,6 +103,10 @@ markers for that episode.
 - Marker detection runs as a background task and takes a while on a large
   library. The buttons appear as it completes.
 
+Credit markers also decide when a title counts as watched: at the first credits
+marker or, for titles without one, at your server's **Video played threshold**
+(**Settings → Library**, 90% by default).
+
 ### Preview thumbnails
 
 The images that appear when you drag the scrub bar come from Plex's **video
