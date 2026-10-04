@@ -98,5 +98,12 @@ it lasts much longer, see
 The host can end the session explicitly, which stops the transcode on the Plex
 server and returns everyone to the browser.
 
+The host leaving the player can end it too. **Back** ends it when they have
+finished the title, or are watching alone and have played less than a quarter
+of it. With others watching, Back asks first: keep watching in
+picture-in-picture, or end the stream for everyone. Closing picture-in-picture
+ends it as well, asking first when others are watching and the title isn't
+finished. See [Picture-in-picture](Using-the-Activity#picture-in-picture).
+
 If everyone simply closes the Activity, the session is cleaned up on its own
 shortly afterwards.

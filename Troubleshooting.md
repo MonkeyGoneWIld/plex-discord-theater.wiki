@@ -182,9 +182,10 @@ Both run as background tasks and take a while on a large library.
 ### Preview thumbnails are slow on a very long film
 
 Expected, and harmless. Preview data for a six-hour video can be tens of
-megabytes. It downloads in the background and deliberately yields to video
-whenever the playback buffer runs low, so it finishes later rather than
-interrupting the stream.
+megabytes. A sparse first set of frames arrives at once, so scrubbing has
+pictures straight away; the rest wait for the video to buffer and pause whenever
+the playback buffer runs low, so they finish later rather than interrupting the
+stream. Until then a preview may show a nearby frame rather than the exact one.
 
 ### Subtitles are out of sync
 

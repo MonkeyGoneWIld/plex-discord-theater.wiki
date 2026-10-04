@@ -118,9 +118,10 @@ preview thumbnails**.
 - Without it, scrubbing still works — you just get no preview images.
 
 > **Note on long films.** Preview data for a six-hour video can run to tens of
-> megabytes. The client streams it in the background and yields to video whenever
-> the playback buffer runs low, so it will not interrupt your stream — it simply
-> finishes loading a bit later.
+> megabytes. The client fetches it in four passes: a sparse first set of frames
+> at once, then denser ones as the video buffers, which pause whenever the
+> playback buffer runs low. Scrubbing has pictures almost at once, and your
+> stream is not interrupted — the remaining frames simply arrive a bit later.
 
 ---
 

@@ -124,8 +124,18 @@ npm test
 
 Plain `tsx` scripts rather than a framework — each file runs standalone and
 prints its own results. They cover the sync state machine, variant handling,
-Plex account sync, subtitle parsing, preview-frame decoding, track preferences
-and the audio boost.
+Plex account sync, subtitle parsing, preview-frame decoding, track preferences,
+the audio boost, picture-in-picture motion, scrub-preview speed tiers, the
+watched rule, multi-episode files, history settings, the detail cache, Plex
+timeline updates and Seerr sessions. Server tests keep their databases in
+temporary directories, so `npm test` leaves the `packages/server/data` that
+`npm run dev` uses alone.
+
+Two browser fixtures mount the real player and are run by hand rather than by
+`npm test`. Start `npm run dev -w packages/client` and open
+`/test/pip-interactions.html`; for `/test/media-errors.html`, also run
+`node packages/client/test/media-errors-server.mjs`, which needs `ffmpeg` on
+the PATH the first time.
 
 Note that `tsconfig` includes `src` only, so test files are **not** covered by
 `tsc --noEmit`. They typecheck when `tsx` runs them.

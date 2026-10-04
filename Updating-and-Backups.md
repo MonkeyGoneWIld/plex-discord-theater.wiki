@@ -30,7 +30,7 @@ server restart, and they will otherwise see "Session expired" mid-browse.
 Roll back to the previous release tag:
 
 ```bash
-git checkout v1.0.0
+git checkout v1.0.3
 docker compose up -d --build
 ```
 
@@ -107,7 +107,7 @@ docker cp plex-discord-theater:/data/logs ./logs
 
 ### Artwork cache
 
-Capped at 500 MB by default (`THUMB_CACHE_MAX_MB`). It manages itself; deleting
+Capped at 10 GB by default (`THUMB_CACHE_MAX_MB`). It manages itself; deleting
 it just means posters reload once.
 
 ### Checking disk use

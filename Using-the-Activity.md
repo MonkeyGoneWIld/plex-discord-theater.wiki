@@ -111,7 +111,9 @@ browse the library.
 | **Back to full player** | Double-click, or the expand button | Tap |
 | **Close it** | The **X** | The **X** |
 
-Starting another title from the library plays it in the same window.
+Starting another title from a title page opens it in the full player. The
+next episode, or the host moving the room to another title, stays in the small
+window.
 
 What **Back** does depends on who you are:
 
@@ -183,7 +185,8 @@ A file that holds two episodes (S02E18-E19) plays as one: both are marked
 watched, **Next** skips past both, and the player shows both titles.
 
 To keep watch parties you join as a viewer out of your history, open
-**History settings** on the History tab and choose **Only when I host**.
+**History settings** on the History tab (the Watchlist tab, once you have
+linked Plex) and choose **Only when I host**.
 
 Linked users also get a **Watchlist** tab backed by their Plex Universal
 Watchlist, and can add or remove titles from any detail page.

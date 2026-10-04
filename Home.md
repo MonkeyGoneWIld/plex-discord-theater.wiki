@@ -35,8 +35,9 @@ summaries, ratings, cast, versions and track listings.
 subtitle track without disturbing anyone else's stream. Two people can watch the
 same film in different languages, in sync.
 
-**Playback quality-of-life.** Skip intro and skip credits, next episode, scrub-bar
-preview thumbnails, volume boost to 200% for quiet mixes, and a shared queue.
+**Playback quality-of-life.** Skip intro and skip credits, next episode,
+picture-in-picture while you browse, scrub-bar preview thumbnails, volume boost
+to 200% for quiet mixes, and a shared queue.
 
 **Personal Plex sync.** Optionally, each viewer links their own Plex account so
 their watch progress, watched status and Universal Watchlist stay in sync — while
