@@ -30,7 +30,7 @@ server restart, and they will otherwise see "Session expired" mid-browse.
 Roll back to the previous release tag:
 
 ```bash
-git checkout v1.0.3
+git checkout v1.1.0
 docker compose up -d --build
 ```
 

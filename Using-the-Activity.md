@@ -196,7 +196,8 @@ Watchlist, and can add or remove titles from any detail page.
 ## Suggesting something
 
 Any viewer can queue a title for the host — open a title and use the suggest
-control. The host sees it in the queue and can play it or dismiss it.
+control. The host sees it in a banner at the top of the page: clicking it
+opens the title, and **Dismiss** clears it.
 
 It is a suggestion, not a command. Only the host decides what plays.
 
