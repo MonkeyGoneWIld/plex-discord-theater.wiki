@@ -178,29 +178,55 @@ Full walkthrough: [VPS Relay](VPS-Relay).
 
 ## Caching and performance
 
-### `THUMB_CACHE_TTL_MS` · `THUMB_CACHE_MAX_MB`
+### `THUMB_CACHE_TTL_MS` · `THUMB_CACHE_MAX_SIZE`
 
 Artwork cache lifetime and size cap. Defaults: 90 days, 10 GB. Raise the cap on
-a large library if you see posters reloading.
+a large library if you see posters reloading, or if the warm-up below reports
+that the image cache is full.
 
-### `WARM_CACHE` · `WARM_CACHE_MAX_ITEMS` · `WARM_CACHE_DELAY_MS` · `WARM_CACHE_INTERVAL_MIN`
+`THUMB_CACHE_MAX_SIZE` takes a size with a unit: `500M`, `50G`, `2T`. A bare
+number is megabytes. `THUMB_CACHE_MAX_MB`, the older setting, still works and
+is read when `THUMB_CACHE_MAX_SIZE` is unset.
+
+### `WARM_CACHE` · `WARM_CACHE_MAX_ITEMS` · `WARM_CACHE_DELAY_MS` · `WARM_CACHE_INTERVAL_MIN` · `WARM_CACHE_ARTWORK` · `WARM_CACHE_EPISODES`
 
 After startup the server walks your library in the background and pre-fetches
 what a detail page needs, so opening a title is a cache hit instead of several
 round trips while you look at a loading skeleton.
 
-The cache is kept in the data volume, so restarts and updates reuse it: only
-titles that changed in Plex are refreshed, plus a weekly freshness pass.
+Each pass covers the newest titles, in this order:
 
-It is deliberately slow — one title at a time with a pause between — so it stays
-off the critical path of a server that is also transcoding video.
+1. Their details and related rows.
+2. Their posters and backgrounds, then their first 12 cast photos, then the
+   posters in their collection and "More Like This" rows.
+3. For every show among them: each season's list of missing and upcoming
+   episodes (when TVDB or TMDB is set up), every episode's details, season
+   posters, episode stills, and each episode's first 12 cast photos.
+
+Images are fetched at the size the pages ask for, so they're served straight
+from the image cache.
+
+The caches are kept in the data volume, so restarts and updates reuse them.
+Only what changed in Plex is refreshed, plus anything over a week old, and
+images already cached are skipped. The first pass on a large library can take
+several hours; later passes are quick.
+
+It is deliberately slow — one request at a time with a pause after each — so it
+stays off the critical path of a server that is also transcoding video. Nothing
+is asked of Plex while a room is playing, and images stop for the pass once the
+image cache is 90% full, so the warm-up never pushes out images people opened.
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `WARM_CACHE` | `1` | `0` turns it off entirely |
-| `WARM_CACHE_MAX_ITEMS` | `600` | Titles to keep warm, newest first |
-| `WARM_CACHE_DELAY_MS` | `250` | Pause between titles; raise to tread lighter |
+| `WARM_CACHE_MAX_ITEMS` | `600` | Titles to keep warm, newest first, or `all` |
+| `WARM_CACHE_DELAY_MS` | `250` | Pause after each request to Plex; raise to tread lighter |
 | `WARM_CACHE_INTERVAL_MIN` | `240` | How often to refresh the warmed set |
+| `WARM_CACHE_ARTWORK` | `1` | `0` leaves images to load when a page first shows them |
+| `WARM_CACHE_EPISODES` | `1` | `0` skips seasons and episodes |
+
+With `WARM_CACHE_MAX_ITEMS=all` on a large library, raise
+`THUMB_CACHE_MAX_SIZE` too, or the artwork will stop at the cache limit.
 
 On a small or underpowered server, `WARM_CACHE=0` is a reasonable choice.
 

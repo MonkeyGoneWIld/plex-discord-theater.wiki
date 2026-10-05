@@ -61,7 +61,8 @@ subscriber key does, and it goes in `TVDB_PIN`.
 ## Plex ratings
 
 IMDb, TMDB, Rotten Tomatoes critic and audience ratings come directly from Plex
-metadata when available. No separate ratings API key is required. Configure
+metadata when available. Episodes show the IMDb and TMDB scores Plex keeps for
+each episode. No separate ratings API key is required. Configure
 `PLEX_ACCOUNT_TOKEN` for Plex Discover titles, including search results and
 recommendations outside your library.
 

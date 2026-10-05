@@ -35,6 +35,10 @@ server is labelled **Not in library**, and can be
 **Title pages** show the description, ratings, cast and crew, collections,
 similar titles, the available versions, and the audio and subtitle tracks.
 
+**Episode pages** show the episode's still beside its show, season and
+episode number, the date it aired, and its own IMDb and TMDB ratings, with the
+synopsis, tracks and buttons below.
+
 **Cast pages** list what the server has for that person first, then the rest of
 their filmography.
 
