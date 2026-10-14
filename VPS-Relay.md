@@ -14,8 +14,9 @@ fans it out to everyone watching.
 
 ## The problem it solves
 
-By default every viewer gets their own copy of the stream from your home server.
-Upload scales linearly with the room:
+By default every viewer downloads the stream from your home server. Players on
+the same stream share some segments peer-to-peer once their buffers are full,
+but that depends on their connections, so upload still scales with the room:
 
 | Viewers | At 8 Mbps each |
 |---|---|
@@ -24,7 +25,9 @@ Upload scales linearly with the room:
 | 10 | **80 Mbps** |
 
 Most home connections cannot do that, and even if yours can, it leaves nothing
-for anyone else using Plex.
+for anyone else using Plex. With [Direct Stream](Configuration-Reference#direct_stream)
+on, a copied film is the file's own bitrate, often 20 to 30 Mbps for a
+Blu-ray, which makes the relay worth more.
 
 With the relay, your home server uploads **one** stream to the VPS. The VPS
 serves everyone from its own connection.
@@ -59,8 +62,10 @@ they cost nothing.
 | Other people rely on your Plex during parties | Yes. |
 
 The cheaper thing to try first is always
-[`VIDEO_BITRATE_KBPS`](Configuration-Reference#video-quality). Halving the
-bitrate halves the problem, and for many rooms that is enough.
+[`VIDEO_BITRATE_KBPS`](Configuration-Reference#video-quality), with
+[`DIRECT_STREAM_MAX_KBPS`](Configuration-Reference#direct_stream_max_kbps) for
+copies. Halving the bitrate halves the problem, and for many rooms that is
+enough.
 
 ---
 

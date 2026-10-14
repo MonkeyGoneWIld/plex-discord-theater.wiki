@@ -146,21 +146,62 @@ Set both `SEERR_URL` and `PLEX_ACCOUNT_TOKEN`. Either alone is not enough.
 
 ### Playback stutters or buffers constantly
 
-Almost always bandwidth. Each viewer gets their own stream at roughly
-`VIDEO_BITRATE_KBPS`.
+Almost always bandwidth. Each viewer downloads their stream from your server:
+roughly `VIDEO_BITRATE_KBPS` for a re-encode, and the file's own bitrate for a
+copy (Direct Stream). **Stats for nerds** (`I`) shows which, and whether the
+viewer's connection is keeping up.
 
-- Lower it: `VIDEO_BITRATE_KBPS=6000` roughly halves per-viewer usage.
+- One viewer struggling: they can pick a lower **Quality** in the player, which
+  gives them a stream of their own. After a lot of buffering the player offers
+  one.
+- Everyone struggling: lower `VIDEO_BITRATE_KBPS` (`6000` roughly halves a
+  re-encode), or `DIRECT_STREAM_MAX_KBPS` so the biggest files are re-encoded
+  instead of copied.
 - Or set up the [VPS Relay](VPS-Relay), which is the real fix for rooms above
   three or four people.
 
+### A stream is re-encoded when it could be copied
+
+**Stats for nerds** → **Playback** says why. The reasons are listed under
+[`DIRECT_STREAM`](Configuration-Reference#direct_stream). Two that catch people
+out:
+
+- **Plex treats the bot as remote** and holds it to your remote-streaming
+  limits. Plex's log says `(WAN)` next to the bot's requests; see
+  [Let Plex treat the bot as local](Plex-Setup#let-plex-treat-the-bot-as-local).
+- **The player can't decode HEVC.** Discord in Firefox can't, so that viewer
+  gets an H.264 re-encode of their own; the Discord app can.
+
 ### Buffering when the host changes
 
-A few seconds is normal — the incoming stream owner's buffer has to fill.
+A host change doesn't restart anybody's stream: someone else on it takes it
+over. A player whose own connection was behind may still buffer briefly.
 
-If it lasts much longer, the incoming host likely had very little buffered at
-the moment of handover. The client watches for a genuinely wedged playhead and
+If it lasts much longer, that player likely had very little buffered at the
+moment of handover. The client watches for a genuinely wedged playhead and
 restarts its loader automatically, so this should recover on its own. Persistent
 cases are worth reporting with logs.
+
+### Coming back from a pop-out takes several seconds
+
+Discord reloads the Activity to pop it out and back. Usually what the page had
+downloaded is kept for the next one, and it is playing again in a second or two.
+It takes longer when there is nothing to pick up:
+
+- **Discord in Firefox** doesn't let the Activity keep anything.
+- The first time the Activity opens on a device, or after a switch to another
+  device.
+- A stream that started just before, which the page before hadn't downloaded
+  yet.
+
+Nobody else in the room waits meanwhile.
+
+### The server's memory keeps growing while a film plays
+
+Expected, up to a limit: the films being played are kept so that going back
+plays at once, by default up to 6 GB for copies and 2 GB for re-encodes. Lower
+`DIRECT_STREAM_MEMORY_MB` and `TRANSCODE_CACHE_MB` on a small server; see
+[Stream caches](Configuration-Reference#stream-caches).
 
 ### An episode ends before the timeline does
 
@@ -189,7 +230,8 @@ stream. Until then a preview may show a nearby frame rather than the exact one.
 
 ### Subtitles are out of sync
 
-Use the **subtitle offset** control in the player bar. It shifts them live.
+Use the **subtitle settings** button in the player bar: **earlier** and
+**later** shift them live, and the reset puts back the original timing.
 
 ### Subtitle formatting tags appear on screen
 

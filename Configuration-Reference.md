@@ -133,7 +133,8 @@ avoids that coupling.
 ### `VIDEO_BITRATE_KBPS` · `VIDEO_PEAK_BITRATE_KBPS`
 
 Transcode bitrate targets in kbps. Defaults are `12000` average and `20000`
-peak.
+peak. These are what a **re-encoded** stream is made at; a copied one (see
+[Direct Stream](#direct_stream)) is the file's own bitrate instead.
 
 **Per-viewer bandwidth scales directly with this**, so it is the main lever if
 your upload is tight:
@@ -146,6 +147,109 @@ your upload is tight:
 
 If your room is bigger than three or four people, the [VPS Relay](VPS-Relay) is
 a better answer than dropping quality.
+
+Viewers can also lower their own: **Quality** in the player's settings offers
+**Original**, **20**, **12**, **10**, **8** or **4 Mbps** (720p). A lower one gives that viewer a
+stream of their own (a copy when the file fits under it, a re-encode at it when
+it doesn't), and nobody else's picture changes. After a lot of buffering the
+player offers one by itself.
+
+---
+
+## Direct Stream and HEVC
+
+### `DIRECT_STREAM`
+
+`1` lets Plex copy the original video instead of re-encoding it whenever the
+player can decode it: H.264 always, HEVC (10-bit included) when the player says
+it can. Audio is still converted to AAC where it has to be. Off unless set.
+
+The picture is the original rather than a re-encode of it, and Plex's
+transcoder has almost nothing to do. Some streams are still re-encoded, and
+**Stats for nerds** (`I`) says why on its **Playback** row:
+
+| Re-encoded when | Because |
+|---|---|
+| The subtitle is a picture one (PGS, VobSub), or a text one Plex couldn't read out | It can only be burned into the picture |
+| The file averages over `DIRECT_STREAM_MAX_KBPS`, or over the viewer's own quality | Your upload, or theirs |
+| The file is an open-GOP Blu-ray H.264 | A copy's segments couldn't start on a clean keyframe |
+| The player can't decode the codec | HEVC in Discord on Firefox, for one |
+| A copy of the title failed earlier | It stays re-encoded until the server restarts |
+
+Text subtitles are drawn by each player, so they never stop a copy.
+
+It is decided per viewer: a player that can't decode a copy (an HEVC one) gets
+an H.264 stream of its own, the host as much as anyone, and everyone else keeps
+the original.
+
+### `DIRECT_STREAM_MAX_KBPS`
+
+The highest **average** bitrate (kbps) a file may have and still be copied.
+Unset, it is `VIDEO_BITRATE_KBPS`. Files averaging more are re-encoded at
+`VIDEO_BITRATE_KBPS`.
+
+Peaks don't count: a film averaging 18 Mbps that runs past 60 for a few seconds
+is copied under a `20000` limit, and the players' buffers carry the peaks.
+
+A copy is the file's own bitrate, and every viewer pulls it from your server: a
+30 Mbps remux for two people is up to 60 Mbps of upload. Players on the same
+stream share segments with each other once their buffers are full, which helps,
+but don't count on it. Keep this under your upload divided by how many usually
+watch.
+
+> [!IMPORTANT]
+> Plex counts the bot as a remote player unless its network is listed under
+> **Settings → Network → LAN Networks**, and then also holds its streams to your
+> remote-streaming limits. Plex's log says `(WAN)` next to the bot's requests
+> when that is happening. See [Plex Setup](Plex-Setup#let-plex-treat-the-bot-as-local).
+
+### `HEVC_TRANSCODE`
+
+`1` lets Plex re-encode to HEVC instead of H.264 for players that can decode
+it, which looks noticeably better at the same bitrate. Off unless set.
+
+Needs Plex Pass, hardware encoding (Intel or NVIDIA) and **Enable HEVC video
+encoding** in Plex's transcoder settings; without those Plex just keeps sending
+H.264. It is per viewer, as Direct Stream is: anyone whose player can't decode
+HEVC gets an H.264 stream of their own.
+
+Copying an HEVC file needs only `DIRECT_STREAM`; this setting is about
+re-encodes.
+
+---
+
+## Stream caches
+
+The server keeps the films being played, so going back plays from here rather
+than loading again.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `DIRECT_STREAM_MEMORY_MB` | `6144` | Memory for copied films, every stream together |
+| `STREAM_CACHE_DIR` | `stream-cache` in the data folder | Where a copy goes past that memory |
+| `TRANSCODE_CACHE_MB` | `2048` | Memory for re-encoded films, every stream together |
+
+A copy is kept until its stream ends: in memory up to `DIRECT_STREAM_MEMORY_MB`,
+and the rest on disk with no limit but the disk, which is up to 13.5 GB an hour
+for a 30 Mbps Blu-ray. Each stream's folder is deleted when it ends, and the
+whole folder when the server starts. Put it on an SSD, since a skip back reads
+from it, by mounting one into the container:
+
+```yaml
+volumes:
+  - app-data:/data
+  - /path/to/ssd/theater-stream-cache:/cache/stream
+```
+
+```env
+STREAM_CACHE_DIR=/cache/stream
+```
+
+A re-encode keeps `TRANSCODE_CACHE_MB` in memory, and Plex keeps the rest of it
+on its own disk for the whole session, so it needs no disk here.
+
+Together the defaults can use 8 GB of memory while films play. On a server short
+of memory, lower both.
 
 ---
 
@@ -229,6 +333,17 @@ With `WARM_CACHE_MAX_ITEMS=all` on a large library, raise
 `THUMB_CACHE_MAX_SIZE` too, or the artwork will stop at the cache limit.
 
 On a small or underpowered server, `WARM_CACHE=0` is a reasonable choice.
+
+### `SUBTITLE_PREFETCH`
+
+The server has Plex read a title's text subtitles out of the file before anyone
+picks them, so switching to one is instant: up to three, the one a viewer would
+start on and others in its language. Sidecar files are fetched at once.
+
+Each read of a subtitle inside the file is Plex going through the whole file,
+which keeps slow disks busy. `0` turns reading ahead off; a subtitle inside the
+file is then read when it is first chosen, with a wait while Plex reads it. On
+unless set to `0`.
 
 ---
 

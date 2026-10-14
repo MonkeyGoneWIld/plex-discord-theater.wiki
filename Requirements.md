@@ -30,12 +30,28 @@ on your Plex hardware:
 Check Plex's own dashboard while a stream runs. If it says "Transcode (throttled)"
 or your CPU pins at 100%, that is your bottleneck, not this project.
 
+A stream is shared by everyone watching with the same audio track, picture
+subtitles and quality, so a room of four on the same tracks is one transcode,
+not four. With [Direct Stream](Configuration-Reference#direct_stream) on, most
+films aren't re-encoded at all: Plex copies the video and converts only the
+audio.
+
+### Memory and disk
+
+The server keeps the films being played so going back plays at once. By default
+that is up to **6 GB** of memory for copied films and **2 GB** for re-encoded
+ones, every stream together, and a copy past its 6 GB goes to disk until its
+stream ends, which is up to 13.5 GB an hour for a 30 Mbps Blu-ray. Both are
+adjustable; see [Stream caches](Configuration-Reference#stream-caches).
+
 ## Bandwidth
 
 This is the constraint people underestimate.
 
-By default the server sends **each viewer their own copy** of the stream. At the
-default ~12 Mbps target:
+By default **each viewer downloads the stream from your server**. Players on the
+same stream share segments with each other once their buffers are full, which
+can save a good part of it, but it depends on their connections, so plan
+without it. At the default ~12 Mbps target:
 
 | Viewers | Upload needed |
 |---|---|
@@ -43,10 +59,17 @@ default ~12 Mbps target:
 | 4 | ~48 Mbps |
 | 8 | ~96 Mbps |
 
+A copied film (Direct Stream) is the file's own bitrate instead, up to
+[`DIRECT_STREAM_MAX_KBPS`](Configuration-Reference#direct_stream_max_kbps): a
+30 Mbps remux for four viewers is up to 120 Mbps.
+
 Most home connections do not have that upload headroom. Three options:
 
-1. **Lower the bitrate.** `VIDEO_BITRATE_KBPS=6000` roughly halves it. See
-   [Configuration Reference](Configuration-Reference#video-quality).
+1. **Lower the bitrate.** `VIDEO_BITRATE_KBPS=6000` roughly halves it, and a
+   lower `DIRECT_STREAM_MAX_KBPS` re-encodes the biggest files instead of
+   copying them. See
+   [Configuration Reference](Configuration-Reference#video-quality). A viewer on
+   a slow connection can also pick a lower quality for themselves.
 2. **Use the [VPS Relay](VPS-Relay).** Your server uploads *one* stream to a VPS,
    which fans it out to the room. This is the right answer for rooms above three
    or four people.

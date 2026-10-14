@@ -53,6 +53,11 @@ Everything lives in SQLite under the container's data volume:
 
 This survives container rebuilds. It does not survive deleting the volume.
 
+The **stream cache** (`stream-cache` in the data folder, or wherever
+`STREAM_CACHE_DIR` points) is not kept: it holds copied films only while they
+play, each stream's folder goes when it ends, and the whole folder is cleared
+when the server starts.
+
 ---
 
 ## Backups
@@ -63,11 +68,13 @@ history**. Everything else regenerates.
 ```bash
 docker compose stop
 docker run --rm -v plex-discord-theater_data:/data -v "$PWD:/backup" \
-  alpine tar czf /backup/theater-data.tar.gz -C /data .
+  alpine tar czf /backup/theater-data.tar.gz --exclude=stream-cache -C /data .
 docker compose start
 ```
 
-Adjust the volume name to match your `docker-compose.yml`.
+Adjust the volume name to match your `docker-compose.yml`. The `--exclude`
+leaves out the stream cache, which can be tens of gigabytes if the server
+stopped mid-film and is cleared at the next start anyway.
 
 ### Restoring
 
@@ -109,6 +116,14 @@ docker cp plex-discord-theater:/data/logs ./logs
 
 Capped at 10 GB by default (`THUMB_CACHE_MAX_SIZE`). It manages itself; deleting
 it just means posters reload once.
+
+### Stream cache
+
+Copied films past `DIRECT_STREAM_MEMORY_MB` while they play, up to 13.5 GB an
+hour for a 30 Mbps Blu-ray, with no limit but the disk. It empties itself as
+streams end. If the data volume is on a small or slow disk, point
+`STREAM_CACHE_DIR` at an SSD; see
+[Stream caches](Configuration-Reference#stream-caches).
 
 ### Checking disk use
 

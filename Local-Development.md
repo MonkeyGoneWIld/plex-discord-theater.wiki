@@ -73,11 +73,13 @@ packages/
     src/
       components/  Player, Controls, library and detail pages
       hooks/       useDiscord, useSync
-      lib/         API client, preview frames, audio boost
+      lib/         API client, preview frames, audio boost, quality,
+                   subtitles, segment fetching and keeping
   server/          Express + WebSocket backend
     src/
       routes/      Plex proxy, Discord OAuth, Seerr, ratings, history
-      services/    sync (rooms), plex, subtitles, prefetch, logging
+      services/    sync (rooms), plex, direct stream, subtitles, prefetch,
+                   P2P tracker, logging
       middleware/  session auth
 docs/              Screenshots and the VPS relay guide
 ```
@@ -95,12 +97,19 @@ shared timeline; every control message is authorised server-side, so a modified
 client cannot pause someone else's room.
 
 **Playback** is Plex's HLS transcoder, proxied. The server holds the Plex token
-and streams segments through itself, so it never reaches a browser. Each viewer
-gets their own stream, which is what allows independent audio and subtitle
-tracks.
+and streams segments through itself, so it never reaches a browser. A room has
+a stream for each audio track, picture subtitle and quality in use (and an
+H.264 one for players that can't decode HEVC), shared by everyone on it, which
+is what allows independent tracks. Text subtitles are drawn by each player.
 
-**Peer-to-peer** sharing (via `p2p-media-loader`) spreads segment delivery
-between viewers when no VPS relay is configured. Setting a relay disables it.
+**Direct Stream** (`services/direct-stream.ts`) is Plex copying the video
+instead of re-encoding it. The server answers a copy's playlist and segments
+itself, measured from the segments as they arrive, and keeps them in memory and
+then on disk until the stream ends.
+
+**Peer-to-peer** sharing (via `p2p-media-loader`, patched as it is bundled by
+`client/p2pCorePatch.ts`) spreads segment delivery between viewers on the same
+stream when no VPS relay is configured. Setting a relay disables it.
 
 ---
 
@@ -110,7 +119,7 @@ between viewers when no VPS relay is configured. Setting a relay disables it.
 |---|---|
 | Client | React 19, hls.js, p2p-media-loader, Discord Embedded App SDK |
 | Server | Express, ws, better-sqlite3, bittorrent-tracker |
-| Streaming | Plex HLS transcoding, server-side segment prefetch, optional WebRTC sharing |
+| Streaming | Plex HLS transcoding and Direct Stream copies, server-side segment prefetch and stream cache, optional WebRTC sharing |
 | Build | Vite, TypeScript (strict) |
 | Infrastructure | Docker, Node.js 24, optional nginx relay |
 
@@ -123,19 +132,27 @@ npm test
 ```
 
 Plain `tsx` scripts rather than a framework — each file runs standalone and
-prints its own results. They cover the sync state machine, variant handling,
-Plex account sync, subtitle parsing, preview-frame decoding, track preferences,
-the audio boost, picture-in-picture motion, scrub-preview speed tiers, the
-watched rule, multi-episode files, history settings, the detail cache, Plex
-timeline updates and Seerr sessions. Server tests keep their databases in
-temporary directories, so `npm test` leaves the `packages/server/data` that
-`npm run dev` uses alone.
+prints its own results. They cover the sync state machine, variant handling
+(per-viewer HEVC and quality streams included), Direct Stream, keyframe checks,
+stream audio, the Plex proxy paths, the P2P tracker keep-alive and engine patch,
+segments fetched in parts, the room and buffer rules, Plex account sync,
+subtitle parsing and reading, preview-frame decoding and prefetch, track
+preferences, player settings, Stats for nerds, the audio boost,
+picture-in-picture motion, scrub-preview speed tiers, the watched rule,
+multi-episode files, history settings, the detail cache, Plex timeline updates
+and Seerr sessions. Server tests keep their databases in temporary directories,
+so `npm test` leaves the `packages/server/data` that `npm run dev` uses alone.
 
-Two browser fixtures mount the real player and are run by hand rather than by
-`npm test`. Start `npm run dev -w packages/client` and open
-`/test/pip-interactions.html`; for `/test/media-errors.html`, also run
+Browser fixtures mount the real components and are run by hand rather than by
+`npm test`. Start `npm run dev -w packages/client` and open one of
+`/test/pip-interactions.html`, `/test/settings-panel.html`,
+`/test/subtitle-panel.html`, `/test/breadcrumbs.html` or `/test/gop-trim.html`.
+For `/test/media-errors.html`, also run
 `node packages/client/test/media-errors-server.mjs`, which needs `ffmpeg` on
-the PATH the first time.
+the PATH the first time. `/test/sync-room.html` plays a whole room of players
+against the real sync server and P2P tracker; start it with
+`npx tsx packages/client/test/sync-room-server.ts` first (the media-errors
+fixture's stream has to have been made once).
 
 Note that `tsconfig` includes `src` only, so test files are **not** covered by
 `tsc --noEmit`. They typecheck when `tsx` runs them.

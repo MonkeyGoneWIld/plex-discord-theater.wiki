@@ -19,6 +19,7 @@ Who can do what, and how the roles move around.
 | End the session | ✅ | — | — |
 | Pick own audio / subtitles | ✅ | ✅ | ✅ |
 | Own volume | ✅ | ✅ | ✅ |
+| Own quality | ✅ | ✅ | ✅ |
 | Stats for nerds | ✅ | ✅ | ✅ |
 | Suggest a title | ✅ | ✅ | ✅ |
 | Ask for a pause | ✅ | ✅ | ✅ |
@@ -79,15 +80,19 @@ card to the host and every co-host asking them to pause or resume.
 Worth understanding, because it explains some behaviour that otherwise looks
 odd.
 
-Being the **host** is a room role — who is allowed to press pause. Owning the
-**stream** is separate: it is whose transcode the room is currently following.
+Being the **host** is a room role — who is allowed to press pause. Driving a
+**stream** is separate. A room can have several streams at once, one for each
+audio track, picture subtitle and quality somebody is watching, and each is
+kept going by one of the people on it.
 
-Usually the same person holds both. They can come apart — for example when the
-host leaves and someone else inherits the room while the original stream is
-still running.
+When that person leaves, someone else on the same stream takes it over, so
+nobody's player restarts. A host who leaves hands the room to someone else in
+the same way, preferring someone who is watching. A stream nobody is on any
+more is stopped a few minutes later, so coming back out of the browser to it is
+instant.
 
-The practical consequence: **when stream ownership changes, some viewers may
-buffer briefly** while the new owner's stream fills. A few seconds is normal. If
+The practical consequence: **a host change no longer restarts anybody's
+stream.** A player whose own connection was behind may still buffer briefly. If
 it lasts much longer, see
 [Troubleshooting](Troubleshooting#buffering-when-the-host-changes).
 

@@ -31,9 +31,14 @@ the host to pause or resume.
 unified search across both your library and Plex Discover, and title pages with
 summaries, ratings, cast, versions and track listings.
 
-**Per-viewer audio and subtitles.** Everyone chooses their own audio track and
-subtitle track without disturbing anyone else's stream. Two people can watch the
-same film in different languages, in sync.
+**Per-viewer audio, subtitles and quality.** Everyone chooses their own audio
+track, subtitles and quality without disturbing anyone else's stream. Two people
+can watch the same film in different languages, in sync, and one viewer on a
+slow connection or a device that can't decode HEVC gets a stream of their own
+rather than lowering everyone's picture.
+
+**The original picture.** With Direct Stream on, Plex copies the video, HEVC
+included for the players that can decode it, instead of re-encoding it.
 
 **Playback quality-of-life.** Skip intro and skip credits, next episode,
 picture-in-picture while you browse, scrub-bar preview thumbnails, volume boost

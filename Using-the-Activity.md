@@ -55,10 +55,14 @@ dates, and you can play any available episode straight from there.
 |---|---|
 | **Audio track** | Your own choice; nobody else's stream changes |
 | **Subtitle track** | Same — your own |
-| **Subtitle offset** | Nudge out-of-sync subtitles forward or back |
+| **Subtitle settings** | Nudge out-of-sync subtitles earlier or later, and change their size, position, colour, background and font |
+| **Quality** | **Original**, or **20**, **12**, **10**, **8** or **4 Mbps** (720p) for a slow connection; a lower one is a stream of your own |
 | **Volume** | Yours alone, and it goes to **200%** for quiet mixes |
-| **Stats for nerds** | Codec, bitrate, resolution, buffer health, peers |
+| **Stats for nerds** | Whether the video is copied or re-encoded and why, codec, bitrate, frames, audio, subtitles, sync, buffer, connection and peers, with live graphs coloured by health |
 | **Ask to pause / resume** | Politely asks whoever is in control |
+
+Audio, subtitles, quality and zoom are under the settings button in the player
+bar; the subtitle timing and look have a button of their own.
 
 ### Host and co-hosts only
 
@@ -133,9 +137,24 @@ skipping ahead don't count.
 
 ---
 
+## Popping the Activity out
+
+Discord reloads the Activity when you pop it out into a window of its own, and
+again when you bring it back. The player comes back where the room is: what it
+had downloaded is kept on your device for the page that replaces it, so it is
+usually playing again within a second or two.
+
+Nobody waits for you, the host included; the room plays on. A host alone in the
+room has 30 seconds to come back to the same place before the stream ends.
+
+Discord in Firefox doesn't let the Activity keep anything, so there the player
+loads again from the server, which takes a few seconds.
+
+---
+
 ## Video zoom
 
-Open **Settings → Zoom** to choose **Original**, **Fill Screen**, **Match Width**,
+Open the player's **Settings → Zoom** to choose **Original**, **Fill Screen**, **Match Width**,
 **Match Height**, **Widescreen (16:9)**, **Ultrawide (21:9)**, or **Custom Zoom**.
 Each viewer adjusts only their own picture. Preferences are saved on that device
 per movie or TV show and carry across episodes.
@@ -159,17 +178,54 @@ This never pauses anything by itself — it is a request, not a control.
 
 ---
 
+## Settings
+
+The **Settings** button in the header (the sliders, beside the people list) sets
+what every title starts with for you, on this device:
+
+| Section | What it sets |
+|---|---|
+| **Default quality** | Where every stream starts. Original is the file itself whenever it can be. A quality changed while watching lasts until you close the player |
+| **Volume** | Where the next stream starts, up to 200% |
+| **Subtitles and audio** | A subtitle language (or off, or whatever you last picked), whether to show subtitles **always** or **only when the audio is in another language**, and an audio language or each title's **original language** |
+| **Subtitle look** | Size, position, colour, background, font, bold and italic, with a sample line |
+| **Watch history** | **All watch parties**, or **Only when I host** |
+| **Saved settings** | Reset everything to the defaults |
+
+A language chosen here stays until you change it here; "last picked" follows
+whatever you choose while watching.
+
+---
+
 ## Subtitles and audio, in more detail
 
-Every viewer gets their own stream, which is what makes independent track
-selection possible. Two people can watch the same film in different languages,
-in sync, without either of them affecting the other.
+Everyone watching with the same audio track shares one stream, and anyone who
+picks another audio track gets a stream of their own. That is what makes
+independent track selection possible. Two people can watch the same film in
+different languages, in sync, without either of them affecting the other.
+
+Text subtitles are drawn by each player, styled the way Plex draws them, so
+picking one doesn't change anybody's stream. Picture subtitles (PGS, VobSub)
+have to be burned into the picture, which means a stream for whoever picks them.
 
 Your choices **carry into the next episode** when the same tracks exist there,
-so you set them once at the start of a series rather than every episode.
+so you set them once at the start of a series rather than every episode. A
+commentary track you pick stays with that title only.
 
-If subtitles drift, use the **subtitle offset** control in the player bar rather
-than re-encoding anything — it shifts them in real time.
+If subtitles drift, use the **subtitle settings** in the player bar rather than
+re-encoding anything: they shift them in real time.
+
+### Quality and HEVC
+
+Most of the time everyone gets the same picture: the original when the server
+copies it, or the server's re-encode. Two things give one viewer a stream of
+their own without lowering anyone else's:
+
+- **A lower quality**, picked in the player for a slow connection. After a lot
+  of buffering the player offers one by itself.
+- **A player that can't decode HEVC**, such as Discord in Firefox. It gets an
+  H.264 stream, and everyone else keeps HEVC. Moving to a device that can (the
+  Discord app, say) puts you back on the HEVC stream.
 
 ---
 
@@ -189,8 +245,8 @@ A file that holds two episodes (S02E18-E19) plays as one: both are marked
 watched, **Next** skips past both, and the player shows both titles.
 
 To keep watch parties you join as a viewer out of your history, open
-**History settings** on the History tab (the Watchlist tab, once you have
-linked Plex) and choose **Only when I host**.
+**Settings → Watch history** (or **History settings** on the History tab) and
+choose **Only when I host**.
 
 Linked users also get a **Watchlist** tab backed by their Plex Universal
 Watchlist, and can add or remove titles from any detail page.
@@ -231,6 +287,9 @@ Full detail: [Hosts, Co-hosts and Viewers](Roles-and-Permissions).
 | **Reconnecting…** | The room connection dropped. Your video keeps playing while it retries. |
 | **Session expired** | The server restarted. Close and reopen the Activity. |
 | **Unknown instance** | Discord's registration went stale. Close and reopen the Activity. |
-| **Buffering** during a host change | Normal briefly — the new host's stream is filling up. |
+| **Host is seeking…** | The host skipped, and your player is loading the new place. |
+| **Host is switching audio…** | The host changed tracks, and your player is moving onto their new stream. |
+| **Buffering…** | Your connection fell behind the stream. If it keeps happening, the player offers a lower quality. |
+| An **amber** or **red** connection in Stats for nerds | Amber: the buffer is filling slowly or running down. Red: playback is about to stop for it. |
 
 Anything more stubborn: [Troubleshooting](Troubleshooting).

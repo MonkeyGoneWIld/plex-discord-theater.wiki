@@ -80,11 +80,15 @@ docker compose logs | grep Config
 You should see something like:
 
 ```text
-[Config] ✓ TMDB   ✓ TVDB   ✓ Requests   ✓ Discover   · VPS relay (P2P mode)
+[Config] ✓ TMDB   ✓ TVDB   ✓ Requests   ✓ Discover   · VPS relay (P2P mode)   · HEVC (H.264 only)   ✓ Direct Stream for files averaging up to 20000 kbps   · Guild allowlist (open to any Discord server)
+[Config] films being played: copied ones kept until the stream ends, 6144 MB in memory (DIRECT_STREAM_MEMORY_MB) and the rest on disk at /data/stream-cache (STREAM_CACHE_DIR); re-encoded ones 2048 MB in memory (TRANSCODE_CACHE_MB), the rest on Plex's disk
 ```
 
-A `✓` means that integration is on, a `·` means it is not configured. Every one
-of them is optional — see [Optional Integrations](Optional-Integrations).
+A `✓` means that feature is on, a `·` means it is not configured. Every one
+of them is optional — see [Optional Integrations](Optional-Integrations) and
+[Direct Stream and HEVC](Configuration-Reference#direct-stream-and-hevc). The
+second line says how much memory and disk the films being played may use; see
+[Stream caches](Configuration-Reference#stream-caches).
 
 Then check it is healthy:
 

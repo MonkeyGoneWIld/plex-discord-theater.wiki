@@ -28,8 +28,15 @@ for each person. Above four or five viewers, use the [VPS Relay](VPS-Relay).
 
 ### Can everyone have different subtitles?
 
-Yes. Audio track, subtitle track, subtitle offset and volume are all per-viewer.
-Two people can watch the same film in different languages, in sync.
+Yes. Audio track, subtitle track, subtitle timing and look, quality and volume
+are all per-viewer. Two people can watch the same film in different languages,
+in sync.
+
+### Does one slow viewer lower everyone's picture?
+
+No. A viewer who picks a lower quality, or whose player can't decode HEVC (such
+as Discord in Firefox), gets a stream of their own, and everyone else keeps
+theirs. That includes the host.
 
 ### Does it work on phones?
 
@@ -46,14 +53,27 @@ are handled for you.
 
 Not strictly. But **hardware transcoding** needs Plex Pass, and without hardware
 transcoding a single 1080p stream can occupy several CPU cores. Intro and credit
-markers also require Plex Pass, so Skip Intro will not appear without it.
+markers also require Plex Pass, so Skip Intro will not appear without it, and so
+does HEVC encoding (`HEVC_TRANSCODE`). Copying the video with Direct Stream
+needs none of it.
 
 ### Why does it transcode instead of direct playing?
 
-Browsers cannot play most of what sits in a Plex library — the container and
-codec combinations are wrong. Transcoding to browser-compatible HLS is what
-makes it work at all, and it is also what makes independent subtitle selection
-possible.
+Browsers cannot play most of what sits in a Plex library as it is — the
+container is wrong even when the codec is fine. Everything goes to the browser
+as HLS, which Plex makes. With
+[`DIRECT_STREAM=1`](Configuration-Reference#direct_stream), Plex only repackages
+it: the video is copied as it is whenever the player can decode it (H.264, and
+HEVC on most devices), and only the audio is converted. Without it, or when a
+copy isn't possible, the video is re-encoded.
+
+### Why is my stream re-encoded when it could be copied?
+
+Open **Stats for nerds** (`I`): its **Playback** row says why. The usual reasons
+are picture subtitles (PGS, VobSub), which have to be burned in, a file above
+the server's copy limit or your own quality, and a player that can't decode
+HEVC. The full list is under
+[`DIRECT_STREAM`](Configuration-Reference#direct_stream).
 
 ### Can I use this over the internet without a domain?
 
@@ -78,9 +98,16 @@ not in the UI — a modified client cannot pause your room. See
 The room picks a successor automatically: a co-host first, otherwise whoever has
 been watching longest. Playback continues.
 
-### Why did everyone buffer when the host changed?
+### Does popping the Activity out interrupt the room?
 
-The incoming stream owner's buffer has to fill. A few seconds is normal. See
+No. Discord reloads the Activity to pop it out and back, and the player comes
+back where the room is, usually within a second or two, without anyone else
+waiting. See [Popping the Activity out](Using-the-Activity#popping-the-activity-out).
+
+### Why did someone buffer when the host changed?
+
+A host change no longer restarts anybody's stream: someone else on it keeps it
+going. A player whose own connection was behind can still buffer briefly. See
 [Buffering when the host changes](Troubleshooting#buffering-when-the-host-changes).
 
 ### Can I restrict which Discord servers can use my backend?

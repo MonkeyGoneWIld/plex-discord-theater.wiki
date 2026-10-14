@@ -86,12 +86,34 @@ XML back means the address works.
 
 ### Transcoding must work
 
-The Activity streams HLS to browsers, which means Plex transcodes. Check
-**Settings → Transcoder** on your Plex server.
+The Activity streams HLS to browsers, which means Plex's transcoder runs for
+every stream. Check **Settings → Transcoder** on your Plex server.
 
 If you have a Plex Pass and supported hardware, enable **Use hardware
 acceleration when available**. Without it a single 1080p transcode can occupy
 several CPU cores.
+
+With [`DIRECT_STREAM=1`](Configuration-Reference#direct_stream), Plex copies the
+video whenever a player can decode it and only converts the audio, which costs
+the transcoder very little. Re-encodes still happen for the cases listed there,
+so hardware acceleration is still worth having.
+
+### HEVC encoding
+
+Only for [`HEVC_TRANSCODE=1`](Configuration-Reference#hevc_transcode): enable
+**Enable HEVC video encoding** under **Settings → Transcoder**. It needs Plex
+Pass and hardware encoding (Intel or NVIDIA); without it Plex keeps sending
+H.264. Copying HEVC files needs none of this.
+
+### Let Plex treat the bot as local
+
+Plex counts the bot as a remote player unless the network it connects from is
+listed under **Settings → Network → LAN Networks**, and then also holds its
+streams to your **remote streaming** limits. Plex's own log says `(WAN)` next to the bot's requests when that is
+happening.
+
+Add the bot's network there, for example the Docker network's subnet, or your
+LAN's if the container uses the host network.
 
 ### Intro and credit markers
 
