@@ -93,16 +93,16 @@ If you have a Plex Pass and supported hardware, enable **Use hardware
 acceleration when available**. Without it a single 1080p transcode can occupy
 several CPU cores.
 
-With [`DIRECT_STREAM=1`](Configuration-Reference#direct_stream), Plex copies the
-video whenever a player can decode it and only converts the audio, which costs
-the transcoder very little. Re-encodes still happen for the cases listed there,
+With [Direct Stream](Configuration-Reference#direct_stream), on by default, Plex
+copies the video whenever a player can decode it and only converts the audio,
+which costs the transcoder very little. Re-encodes still happen for the cases listed there,
 so hardware acceleration is still worth having.
 
 ### HEVC encoding
 
-Only for [`HEVC_TRANSCODE=1`](Configuration-Reference#hevc_transcode): enable
-**Enable HEVC video encoding** under **Settings → Transcoder**. It needs Plex
-Pass and hardware encoding (Intel or NVIDIA); without it Plex keeps sending
+For [HEVC transcodes](Configuration-Reference#hevc_transcode), on by default:
+enable **Enable HEVC video encoding** under **Settings → Transcoder**. It needs
+Plex Pass and hardware encoding (Intel or NVIDIA); without it Plex keeps sending
 H.264. Copying HEVC files needs none of this.
 
 ### Let Plex treat the bot as local

@@ -5,8 +5,9 @@ Every environment variable, what it does, and when you would change it.
 All of these go in `.env` next to `docker-compose.yml`. No quotes around values,
 no spaces around the `=`.
 
-Anything not set simply turns its feature off — the related row, tab or button
-is hidden rather than broken.
+Most settings left unset simply turn their feature off — the related row, tab
+or button is hidden rather than broken. The few that are on unless set to `0`,
+such as [Direct Stream and HEVC](#direct-stream-and-hevc), say so.
 
 ---
 
@@ -83,8 +84,23 @@ Advanced**), then right-click the server icon → **Copy Server ID**.
 
 ### `ADMIN_SECRET`
 
-Optional shared secret guarding the `/api/plex/hls/sessions` diagnostic
-endpoint, which lists active transcode sessions. Leave unset unless you need it.
+Optional. A password for one maintenance command,
+`DELETE /api/plex/hls/sessions`, which stops every stream the bot has running on
+Plex, in every room. Other Plex apps' streams are left alone. It answers with how
+many it stopped.
+
+It is for clearing streams stuck in Plex by hand. Nothing calls it on its own,
+and the server already stops streams nobody is watching, checking every minute
+for ones Plex kept running. Most people can leave it empty.
+
+| `ADMIN_SECRET` | The command is accepted from |
+|---|---|
+| Empty | Only requests made from inside the container |
+| Set | Also anyone sending it in an `X-Admin-Secret` header |
+
+Either way the request needs a signed-in Activity session, like every other
+`/api/plex` call. A refused one is answered `403` and logged as
+`kill-all refused`.
 
 ### `QBT_MANAGER_API_KEY`
 
@@ -160,9 +176,10 @@ player offers one by itself.
 
 ### `DIRECT_STREAM`
 
-`1` lets Plex copy the original video instead of re-encoding it whenever the
-player can decode it: H.264 always, HEVC (10-bit included) when the player says
-it can. Audio is still converted to AAC where it has to be. Off unless set.
+Lets Plex copy the original video instead of re-encoding it whenever the player
+can decode it: H.264 always, HEVC (10-bit included) when the player says it
+can. Audio is still converted to AAC where it has to be. On unless set to `0`;
+`0` re-encodes every title.
 
 The picture is the original rather than a re-encode of it, and Plex's
 transcoder has almost nothing to do. Some streams are still re-encoded, and
@@ -175,6 +192,7 @@ transcoder has almost nothing to do. Some streams are still re-encoded, and
 | The file is an open-GOP Blu-ray H.264 | A copy's segments couldn't start on a clean keyframe |
 | The player can't decode the codec | HEVC in Discord on Firefox, for one |
 | A copy of the title failed earlier | It stays re-encoded until the server restarts |
+| `DIRECT_STREAM` is `0` | Direct Stream is off on the server |
 
 Text subtitles are drawn by each player, so they never stop a copy.
 
@@ -205,8 +223,9 @@ watch.
 
 ### `HEVC_TRANSCODE`
 
-`1` lets Plex re-encode to HEVC instead of H.264 for players that can decode
-it, which looks noticeably better at the same bitrate. Off unless set.
+Lets Plex re-encode to HEVC instead of H.264 for players that can decode it,
+which looks noticeably better at the same bitrate. On unless set to `0`; `0`
+keeps every re-encode H.264.
 
 Needs Plex Pass, hardware encoding (Intel or NVIDIA) and **Enable HEVC video
 encoding** in Plex's transcoder settings; without those Plex just keeps sending

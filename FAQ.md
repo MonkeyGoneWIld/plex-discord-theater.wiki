@@ -62,10 +62,10 @@ needs none of it.
 Browsers cannot play most of what sits in a Plex library as it is — the
 container is wrong even when the codec is fine. Everything goes to the browser
 as HLS, which Plex makes. With
-[`DIRECT_STREAM=1`](Configuration-Reference#direct_stream), Plex only repackages
-it: the video is copied as it is whenever the player can decode it (H.264, and
-HEVC on most devices), and only the audio is converted. Without it, or when a
-copy isn't possible, the video is re-encoded.
+[Direct Stream](Configuration-Reference#direct_stream), on by default, Plex only
+repackages it: the video is copied as it is whenever the player can decode it
+(H.264, and HEVC on most devices), and only the audio is converted. With
+`DIRECT_STREAM=0`, or when a copy isn't possible, the video is re-encoded.
 
 ### Why is my stream re-encoded when it could be copied?
 

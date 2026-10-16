@@ -37,8 +37,8 @@ can watch the same film in different languages, in sync, and one viewer on a
 slow connection or a device that can't decode HEVC gets a stream of their own
 rather than lowering everyone's picture.
 
-**The original picture.** With Direct Stream on, Plex copies the video, HEVC
-included for the players that can decode it, instead of re-encoding it.
+**The original picture.** Plex copies the video, HEVC included for the players
+that can decode it, instead of re-encoding it. Direct Stream is on by default.
 
 **Playback quality-of-life.** Skip intro and skip credits, next episode,
 picture-in-picture while you browse, scrub-bar preview thumbnails, volume boost
