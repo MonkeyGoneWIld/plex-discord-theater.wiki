@@ -149,7 +149,10 @@ Set both `SEERR_URL` and `PLEX_ACCOUNT_TOKEN`. Either alone is not enough.
 Almost always bandwidth. Each viewer downloads their stream from your server:
 roughly `VIDEO_BITRATE_KBPS` for a re-encode, and the file's own bitrate for a
 copy (Direct Stream). **Stats for nerds** (`I`) shows which, and whether the
-viewer's connection is keeping up.
+viewer's connection is keeping up: **Connection** turns amber, then red, as it
+falls behind.
+
+![Stats for nerds, with the buffer and connection graphs](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/stats.png)
 
 - One viewer struggling: they can pick a lower **Quality** in the player, which
   gives them a stream of their own. After a lot of buffering the player offers

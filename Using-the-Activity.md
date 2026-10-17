@@ -301,6 +301,25 @@ It is a suggestion, not a command. Only the host decides what plays.
 
 ---
 
+## What Discord shows
+
+While the room plays, your Discord profile shows **Watching** with the title,
+its artwork and how far through it the room is:
+
+![The Watching card on a Discord profile](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/presence-profile.png)
+
+The invitation in the voice channel shows the title and the time too:
+
+![The invitation in the channel, with the title and time](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/presence-invite.png)
+
+To show a plain watching status instead, open **People** and turn off **Show
+media details on Discord**. It is saved on this device and changes only your
+own status; artwork Discord already fetched may stay in its cache for a while.
+
+![The Show media details on Discord setting in People](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/presence-toggle.png)
+
+---
+
 ## Roles
 
 Briefly, since it comes up:
