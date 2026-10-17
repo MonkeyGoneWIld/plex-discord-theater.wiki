@@ -45,14 +45,75 @@ The short version:
 
 ## Getting `PLEX_ACCOUNT_TOKEN`
 
-1. Open [app.plex.tv](https://app.plex.tv) and sign in.
-2. Open your browser's developer tools → **Network** tab.
-3. Click around — open any title.
-4. Find any request to a `plex.tv` address and read its `X-Plex-Token` query
-   parameter.
+This one takes more finding than the server token. Almost everything Plex Web
+sends goes to your own server, with the server token. The account token only
+goes with requests to Plex's own online services, so the way to catch it is to
+make Plex Web look something up there: open a title that is **not** in your
+library.
 
-That is your account token. It is different from the server token above even
-though it looks the same.
+### Firefox
+
+1. Sign in at [app.plex.tv](https://app.plex.tv).
+2. Press **F12** (**Cmd+Option+I** on a Mac) and open the **Network** tab,
+   with the **All** filter selected.
+3. Search Plex for a film you don't have and open it, so its page shows a
+   description. If the Network list is empty because the tools were opened
+   after the page loaded, reload the page (**F5**).
+4. Click the **magnifying glass** in the Network toolbar (or press
+   **Ctrl+Shift+F**, **Cmd+Shift+F** on a Mac) and search for a few words of
+   the description, for example `Odysseus, the legendary King of Ithaca` on
+   *The Odyssey*.
+5. Open the result. That is the request that fetched the description from
+   Plex's servers. In its **Headers**, find `X-Plex-Token`, in the request
+   address or among the request headers. Its value is your account token.
+
+### Chrome, Edge, Brave and Opera
+
+The same steps. In the **Network** panel, the search is the **magnifying
+glass** in its toolbar (or **Ctrl+F**, **Cmd+F** on a Mac, with the panel
+focused). Click the matching request, then **Headers**, and look under
+**Request URL** and **Request Headers** for `X-Plex-Token`.
+
+### Safari
+
+Turn on the developer tools first: **Safari → Settings → Advanced → Show
+features for web developers** (**Show Develop menu in menu bar** on older
+versions). Then **Develop → Show Web Inspector → Network**, open a title you
+don't have, and use the filter below.
+
+### Any browser: filter by address
+
+Instead of searching for the description, type `provider.plex.tv` into the
+Network panel's filter box. What's left are requests to Plex's online
+services (`discover.provider.plex.tv`, `metadata.provider.plex.tv`), and they
+carry the account token, so any of them will do.
+
+### From the browser console
+
+Plex Web also keeps the account token in the browser. On app.plex.tv, open the
+developer tools' **Console** and run:
+
+```js
+localStorage.getItem("myPlexAccessToken")
+```
+
+If that prints `null`, use one of the Network methods above.
+
+### Checking it
+
+Put the value in `.env` as `PLEX_ACCOUNT_TOKEN` and restart. Then search the
+Activity for something you don't own and open it: a description and cast mean
+the account token works. A blank page means it is the server token, or a
+token that has stopped working.
+
+Account tokens are tied to your Plex sign-in. Signing out of all devices, or
+changing your Plex password and signing devices out, ends them, so if
+Discover pages or **Request** go blank later, get a new one the same way.
+
+> [!WARNING]
+> The account token is your whole Plex account, not just one server. Keep it in
+> `.env`, out of screenshots, issues and commits, and don't paste it into
+> anything you don't trust.
 
 ---
 
