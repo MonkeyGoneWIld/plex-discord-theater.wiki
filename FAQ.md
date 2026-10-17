@@ -43,6 +43,15 @@ No. A viewer who picks a lower quality, or whose player can't decode HEVC (such
 as Discord in Firefox), gets a stream of their own, and everyone else keeps
 theirs. That includes the host.
 
+### Does one slow viewer hold everyone up?
+
+No. The room only ever waits for the host's picture: when a stream starts,
+after the host skips, and if the host's own picture stops. A viewer whose
+picture stops buffers on their own screen while everyone else keeps watching,
+then comes back where the room is, in one move and without replaying anything.
+A viewer who is still loading when the room starts joins in where the room has
+got to.
+
 ### Does it work on phones?
 
 Yes, in the Discord mobile app, in both portrait and landscape. See

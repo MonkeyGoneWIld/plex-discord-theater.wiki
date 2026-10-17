@@ -346,7 +346,7 @@ Full detail: [Hosts, Co-hosts and Viewers](Roles-and-Permissions).
 | **Unknown instance** | Discord's registration went stale. Close and reopen the Activity. |
 | **Host is seeking…** | The host skipped, and your player is loading the new place. |
 | **Host is switching audio…** | The host changed tracks, and your player is moving onto their new stream. |
-| **Buffering…** | Your connection fell behind the stream. If it keeps happening, the player offers a lower quality. |
+| **Buffering…** | Your connection fell behind the stream. Everyone else keeps watching, and your picture comes back where the room is. If it keeps happening, the player offers a lower quality. |
 | An **amber** or **red** connection in Stats for nerds | Amber: the buffer is filling slowly or running down. Red: playback is about to stop for it. |
 
 ![Host is seeking…, with the seek bar on where the host is going](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/loading.jpg)
