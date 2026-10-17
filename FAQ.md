@@ -32,6 +32,11 @@ Yes. Audio track, subtitle track, subtitle timing and look, quality and volume
 are all per-viewer. Two people can watch the same film in different languages,
 in sync.
 
+The host's tracks are where everyone starts. When the host changes them, the
+people still on the host's tracks move too, and anyone who picked their own
+stays put. See
+[Subtitles and audio, in more detail](Using-the-Activity#subtitles-and-audio-in-more-detail).
+
 ### Does one slow viewer lower everyone's picture?
 
 No. A viewer who picks a lower quality, or whose player can't decode HEVC (such

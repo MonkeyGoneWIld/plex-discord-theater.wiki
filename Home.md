@@ -32,7 +32,8 @@ unified search across both your library and Plex Discover, and title pages with
 summaries, ratings, cast, versions and track listings.
 
 **Per-viewer audio, subtitles and quality.** Everyone chooses their own audio
-track, subtitles and quality without disturbing anyone else's stream. Two people
+track, subtitles and quality without disturbing anyone else's stream; the
+host's tracks are only where the room starts. Two people
 can watch the same film in different languages, in sync, and one viewer on a
 slow connection or a device that can't decode HEVC gets a stream of their own
 rather than lowering everyone's picture.

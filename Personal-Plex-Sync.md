@@ -45,9 +45,11 @@ by the Activity instead.
 
 ## Linking your account
 
-1. Open the account menu in the Activity.
-2. Choose to link Plex.
+1. Press **Link Plex** in the header.
+2. Choose **Continue with Plex**.
 3. Sign in on **Plex's own page**.
+
+![Account sync, before linking](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/plex-link.png)
 
 Your Plex password never passes through this application. It goes to Plex, and
 the Activity receives a token.
@@ -59,6 +61,8 @@ the Activity receives a token.
 - The Watchlist tab **replaces** the local History tab. Your progress is still
   there — through Continue Watching and the watched controls.
 - Marking things watched writes through to Plex.
+
+![The Watchlist tab for a linked Plex account](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/watchlist.jpg)
 
 ---
 
@@ -73,5 +77,8 @@ if the admin ever rotates that secret, everyone has to relink. Admins: see
 
 ## Unlinking
 
-Unlink from the same account menu. The stored token is removed. Anything already
-written to your Plex account stays there, as you would expect.
+Press **Plex linked** in the header and choose **Disconnect**. The stored token
+is removed. Anything already written to your Plex account stays there, as you
+would expect. **Sync now** in the same box pulls your Plex history again.
+
+![Account sync, once linked](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/plex-linked.png)

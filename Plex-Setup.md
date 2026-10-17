@@ -105,6 +105,8 @@ enable **Enable HEVC video encoding** under **Settings → Transcoder**. It need
 Plex Pass and hardware encoding (Intel or NVIDIA); without it Plex keeps sending
 H.264. Copying HEVC files needs none of this.
 
+![Settings → Transcoder, with hardware acceleration and HEVC encoding on](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/plex-transcoder.png)
+
 ### Let Plex treat the bot as local
 
 Plex counts the bot as a remote player unless the network it connects from is
@@ -115,6 +117,8 @@ happening.
 Add the bot's network there, for example the Docker network's subnet, or your
 LAN's if the container uses the host network.
 
+![Settings → Network → LAN Networks](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/plex-lan.png)
+
 ### Intro and credit markers
 
 **Skip Intro** and **Skip Credits** buttons only appear if Plex has detected
@@ -122,8 +126,12 @@ markers for that episode.
 
 - **Settings → Library → Generate intro video markers** — set to run for your
   libraries.
+- Each library has its own switches too: **Edit → Advanced → Enable intro
+  detection** and **Enable credits detection**.
 - Marker detection runs as a background task and takes a while on a large
   library. The buttons appear as it completes.
+
+![A library's Advanced settings, with intro and credits detection on](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/plex-library-advanced.png)
 
 Credit markers also decide when a title counts as watched: at the first credits
 marker or, for titles without one, at your server's **Video played threshold**

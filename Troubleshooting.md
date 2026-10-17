@@ -163,8 +163,11 @@ viewer's connection is keeping up.
 ### A stream is re-encoded when it could be copied
 
 **Stats for nerds** → **Playback** says why. The reasons are listed under
-[`DIRECT_STREAM`](Configuration-Reference#direct_stream). Two that catch people
-out:
+[`DIRECT_STREAM`](Configuration-Reference#direct_stream).
+
+![Stats for nerds on a re-encoded stream, with the reason under Playback](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/stats-reencoded.png)
+
+Two that catch people out:
 
 - **Plex treats the bot as remote** and holds it to your remote-streaming
   limits. Plex's log says `(WAN)` next to the bot's requests; see
@@ -232,6 +235,8 @@ stream. Until then a preview may show a nearby frame rather than the exact one.
 
 Use the **subtitle settings** button in the player bar: **earlier** and
 **later** shift them live, and the reset puts back the original timing.
+
+![Subtitle timing, with the −50 ms and +50 ms buttons](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/subtitle-timing.png)
 
 ### Subtitle formatting tags appear on screen
 

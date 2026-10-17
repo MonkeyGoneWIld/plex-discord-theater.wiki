@@ -28,6 +28,8 @@ that applies until the app is verified.
 This is your `DISCORD_CLIENT_SECRET`. It is shown once. If you lose it, reset it
 again and update your `.env`.
 
+![The OAuth2 page, with Reset Secret under Client Secret](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/portal-oauth2.png)
+
 > [!WARNING]
 > Never commit the Client Secret, and never paste it into a public issue.
 > Anyone holding it can impersonate your application.
@@ -37,11 +39,13 @@ again and update your `.env`.
 1. **Activities → Settings** in the left sidebar.
 2. Enable Activities for the application.
 
+![Activity Settings, with Enable Activities on](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/portal-activities.png)
+
 ## 4. Add the URL mappings
 
 This tells Discord where your Activity actually lives.
 
-Still under **Activities → Settings**, find **URL Mappings** and add:
+Open **Activities → URL Mappings** and set the **Root Mapping**:
 
 | Prefix | Target |
 |---|---|
@@ -50,7 +54,10 @@ Still under **Activities → Settings**, find **URL Mappings** and add:
 Use your real public HTTPS host — the same one that goes in `REDIRECT_URI` and
 `ALLOWED_ORIGINS`. Enter the hostname without the `https://` scheme.
 
-**If you plan to use the [VPS Relay](VPS-Relay)**, add a second mapping now:
+![Activity URL Mappings, with the root mapping set](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/portal-url-mappings.png)
+
+**If you plan to use the [VPS Relay](VPS-Relay)**, add a second mapping now
+with **Add Another URL Mapping**:
 
 | Prefix | Target |
 |---|---|
@@ -110,6 +117,8 @@ launch the Activity.
 1. Open your application in the Developer Portal.
 2. **App Testers** in the left sidebar.
 3. Enter their Discord username and invite them.
+
+![Application Testers](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/portal-testers.png)
 
 They receive an invitation they need to accept. Until they do, the Activity will
 not appear for them — which is the single most common reason for "my friend
@@ -195,6 +204,8 @@ Once the backend is running — see [Installation](Installation):
 2. Click the **rocket icon** in the channel controls.
 3. Pick your application from the list.
 4. Use **Invite to Activity** to pull other channel members into the same room.
+
+<img src="https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/discord-launch.png" alt="The Activity's launch card in Discord" width="320">
 
 If it does not appear, work through
 [Troubleshooting](Troubleshooting#the-activity-does-not-appear-in-the-rocket-menu).

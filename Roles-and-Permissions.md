@@ -18,6 +18,7 @@ Who can do what, and how the roles move around.
 | Hand over the host role | ✅ | — | — |
 | End the session | ✅ | — | — |
 | Pick own audio / subtitles | ✅ | ✅ | ✅ |
+| Move everyone on their tracks to new audio / subtitles | ✅ | — | — |
 | Own volume | ✅ | ✅ | ✅ |
 | Own quality | ✅ | ✅ | ✅ |
 | Stats for nerds | ✅ | ✅ | ✅ |
@@ -40,6 +41,8 @@ else.
 
 **By promotion.** The host makes someone a co-host, which grants transport
 control without giving up the room.
+
+![The people list, with Co-host and Make host beside a viewer](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/people.png)
 
 **Automatically, when the host leaves.** The room picks a successor rather than
 collapsing — a co-host first, then whoever has been watching longest, and within
@@ -72,6 +75,8 @@ card to the host and every co-host asking them to pause or resume.
 - Only people who can actually act on it see the card.
 - There is a cooldown, so it cannot be used to spam the host.
 - The card disappears on its own after a while if nobody acts.
+
+![A request to resume, as the host sees it](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/pause-request.png)
 
 ---
 
@@ -109,6 +114,8 @@ of it. With others watching, Back asks first: keep watching in
 picture-in-picture, or end the stream for everyone. Closing picture-in-picture
 ends it as well, asking first when others are watching and the title isn't
 finished. See [Picture-in-picture](Using-the-Activity#picture-in-picture).
+
+![The question a host gets when others are watching](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/end-stream.png)
 
 If everyone simply closes the Activity, the session is cleaned up on its own
 shortly afterwards.

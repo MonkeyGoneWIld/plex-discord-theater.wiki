@@ -24,6 +24,8 @@ Out-of-library titles also turn up in:
 
 Open the title and press **Request**. That is the whole flow.
 
+![Requesting a film from its title page](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/request-movie.jpg)
+
 ## Requesting a show
 
 Shows ask which seasons you want, because you rarely want all of them:
@@ -34,6 +36,8 @@ Shows ask which seasons you want, because you rarely want all of them:
 
 The grid shows you what is already available and what is already pending, so you
 are not requesting something twice.
+
+![Choosing the missing seasons to request](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/request-seasons.jpg)
 
 ## What happens next
 
@@ -54,6 +58,8 @@ Seerr login yourself.
 
 Season pages list episodes the server does not have, with air dates for ones
 that have not aired yet.
+
+<img src="https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/season-unaired.jpg" alt="A season's unaired episodes, with their air dates" width="560">
 
 If the administrator has set a TVDB key, that list uses the same numbering
 Sonarr uses — which matters, because TVDB and TMDB sometimes disagree about

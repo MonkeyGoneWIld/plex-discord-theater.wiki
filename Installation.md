@@ -157,6 +157,8 @@ location / {
 3. Pick your application.
 4. **Invite to Activity** brings other channel members into the same room.
 
+<img src="https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/discord-launch.png" alt="The Activity's launch card in Discord" width="320">
+
 Remember the [25-member limit](Discord-Application-Setup#the-25-member-limit) on
 unverified apps, and that friends need to be
 [app testers](Discord-Application-Setup#adding-app-testers).
