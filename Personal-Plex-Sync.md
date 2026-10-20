@@ -38,6 +38,9 @@ marked in their own Plex.
 Anyone who sets **Settings → Watch history → Only when I host** gets nothing
 saved or synced from parties they join as a viewer.
 
+A title is marked watched once playback reaches its credits marker, or Plex's
+**Video played threshold** when it has none.
+
 Unlinked people are not left out; their watched status is simply tracked locally
 by the Activity instead.
 

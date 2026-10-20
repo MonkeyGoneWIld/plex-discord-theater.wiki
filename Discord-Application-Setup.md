@@ -184,12 +184,13 @@ own servers with
 
 ## What this app actually asks for
 
-The Activity requests two OAuth scopes:
+The Activity requests three OAuth scopes:
 
 | Scope | Used for |
 |---|---|
 | `identify` | Your Discord user ID and display name, so the room knows who is who |
 | `guilds` | Confirming which servers you are in, so the server allowlist can be enforced |
+| `rpc.activities.write` | Showing what the room is watching on your Discord profile. Decline it and playback still works |
 
 No message reading, no message sending, no moderation permissions. The
 application never posts to your server.
