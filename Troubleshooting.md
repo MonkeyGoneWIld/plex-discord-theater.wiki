@@ -90,6 +90,25 @@ If you use a temporary Cloudflare Tunnel, the address changed. Update the URL
 mapping in the Developer Portal, or switch to a
 [named tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/get-started/create-local-tunnel/).
 
+### The Discord profile shows no artwork or progress
+
+- **No artwork.** Discord fetches the poster from your public address, the one
+  in `REDIRECT_URI`, at `/api/presence/artwork/<id>`, through its own image
+  proxy. It has to be reachable without a login, so a Cloudflare Access page or
+  basic auth in front of the whole host blocks it; exempt that path. The link
+  serves only that one cached poster, never anything else from Plex, and it
+  expires after 24 hours.
+- **No progress bar.** Discord shows one only while the room plays and the
+  title's length is known. Pause removes it, and resuming or seeking puts it
+  back.
+- **A plain watching status, without the title.** That viewer turned off
+  **Show media details on Discord** under **People**. It is saved per device.
+- **Nothing at all.** The viewer didn't give the Activity permission to set
+  their status when it asked. Playback works either way.
+
+Discord decides each card's layout; a compact pop-out can't be made to show the
+full profile card.
+
 ---
 
 ## Library and browsing
@@ -245,6 +264,66 @@ Use the **subtitle settings** button in the player bar: **earlier** and
 
 Fixed — markup in sidecar subtitles is stripped. If you still see tags, you are
 on an older build; rebuild with `docker compose up -d --build`.
+
+---
+
+## FFmpeg engine
+
+The startup line says what the [ffmpeg engine](FFmpeg-Engine) found:
+
+```bash
+docker compose logs | grep 'playback engine'
+```
+
+### Every stream is still Plex's
+
+- `playback engine: Plex`: `PLAYBACK_ENGINE` isn't `ffmpeg`.
+- `ffmpeg wanted … but not found`: the image has no ffmpeg at `FFMPEG_PATH`.
+  Pull a current image, and unset `FFMPEG_PATH`.
+- **Stats for nerds** (`I`) says `Engine: Plex` for one stream only: ffmpeg
+  left it to Plex. The log says why, on a `[FFmpeg] … left to Plex` line; the
+  reasons are under
+  [When a stream goes to Plex](FFmpeg-Engine#when-a-stream-goes-to-plex).
+
+### Re-encodes run on the CPU
+
+The startup line ends `re-encodes on CPU (…)`, with the reason in brackets:
+
+- `no /dev/dri/renderD128; /dev/dri has: …`: the GPU isn't mapped in. Add
+  `/dev/dri:/dev/dri` under `devices`. If Docker runs inside a Proxmox LXC or
+  a VM, pass the GPU through to that first. It is looked for again before each
+  re-encode, so no restart is needed once it is there.
+- `Intel QSV didn't encode: …`: the GPU is there and the test encode failed.
+  Run the GPU check, which tries each step on its own:
+
+  ```bash
+  docker exec -it plex-discord-theater node scripts/diagnose-ffmpeg.mjs gpu
+  ```
+
+### `intel_gpu_top` shows nothing during a re-encode
+
+Read the `gpu=` field on the re-encode's `[FFmpeg] run stopped` line (and on its
+`far enough ahead` line) instead. It comes from the kernel's count of that
+process's GPU time: something like `gpu=video 34%, render 12%, …`, or
+`gpu=none: ffmpeg had no GPU open, so the CPU did the work`. On the test server,
+`intel_gpu_top` showed every engine idle through re-encodes the kernel had on
+the GPU.
+
+### Seeks are slow, or the log says `source=plex`
+
+ffmpeg couldn't read the file at its path here, and read it from Plex over the
+network instead. Mount the library, or fix
+[`MEDIA_PATH_MAP`](FFmpeg-Engine#library-paths). To check every library:
+
+```bash
+docker exec -it plex-discord-theater node scripts/diagnose-ffmpeg.mjs paths
+```
+
+### The stream isn't in Plex's dashboard or Tautulli
+
+It is reported to Plex unless `FFMPEG_REPORT_TO_PLEX=0`, under `PLEX_TOKEN`'s
+account, as the player **Plex Discord Theater**. Plex lists it as Direct Play
+and can't stop it. Stop it from the Activity.
 
 ---
 

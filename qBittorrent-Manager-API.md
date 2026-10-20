@@ -3,8 +3,10 @@
 Plex Discord Theater v1.0.3 exposes a private, read-only API for
 [`plex-qbt-manager`](https://github.com/MonkeyGoneWIld/plex-qbt-manager). It tells
 the manager how many connected viewers use each audio/subtitle stream and whether
-the Discord room is playing or paused. Plex remains the source of bandwidth and
-account identity.
+the Discord room is playing or paused. Plex remains the source of account
+identity, and of bandwidth for the streams Plex re-encodes. For the streams it
+can't give a useful figure for, Theater gives its own: see
+[Theater's own figures](#theaters-own-figures).
 
 ## Connect the containers
 
@@ -43,8 +45,9 @@ the configuration.
 requests. The manager's own `POLLING_INTERVAL` can make it slower.
 `THEATER_TIMEOUT_SECONDS` limits how long one Theater request may take.
 `THEATER_STALE_SECONDS` controls how long the last successful snapshot remains
-trusted. If Theater data becomes stale while Plex remains reachable, the manager
-uses its configured minimum upload limit until the integration recovers.
+trusted: the manager keeps the last reservation that long, then counts the
+Theater streams as needing nothing until fresh data arrives. A failure never
+drops qBittorrent to its minimum upload limit.
 
 ## Bandwidth calculation
 
@@ -68,6 +71,30 @@ the same Plex account. No manual Plex user setting is required.
 
 When `VPS_RELAY_URL` is enabled, each occupied variant uses one home-upload feed;
 the direct P2P viewer multiplier is not applied.
+
+### Theater's own figures
+
+Two kinds of stream carry Theater's own `bandwidth_kbps`, and the manager uses it
+in place of Plex's:
+
+- **Direct Stream copies.** Plex's figure for a copy is how fast it hands the
+  segments to Theater over the LAN, ahead of the watchers (121 Mbps for a 1 to
+  5 Mbps film, in one test), not what a viewer downloads.
+- **[FFmpeg engine](FFmpeg-Engine) streams.** Plex lists them with no bandwidth.
+  The manager claims their Plex row by `plex_client_id`, so it is not counted
+  twice.
+
+The figure is one number for the whole stream, as Plex gives one for each of
+its own: the file's average for a copy, the video target plus the audio for a
+re-encode. When the file's bitrate isn't known, it is the average of the first
+30 s, kept for the rest of the stream. It doesn't follow the film's bitrate as
+it plays, so the manager only changes qBittorrent's limit when streams start
+and stop. A stream without a figure yet counts as needing nothing; it is never
+budgeted at the minimum.
+
+The keys are optional and additive (the schema stays version 1); the
+[integration doc](https://github.com/MonkeyGoneWIld/plex-discord-theater/blob/main/docs/qbt-manager-integration.md)
+has the details.
 
 ## Pause and failure behavior
 

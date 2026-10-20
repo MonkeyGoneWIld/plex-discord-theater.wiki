@@ -30,6 +30,11 @@ on your Plex hardware:
 Check Plex's own dashboard while a stream runs. If it says "Transcode (throttled)"
 or your CPU pins at 100%, that is your bottleneck, not this project.
 
+With the [ffmpeg engine](FFmpeg-Engine), the work is done in this container
+instead of in Plex, on the same terms: copies cost almost nothing, and
+re-encodes want an Intel GPU with Quick Sync mapped in as `/dev/dri`. Without
+one they run on the CPU, H.264 only, two at a time by default.
+
 A stream is shared by everyone watching with the same audio track, picture
 subtitles and quality, so a room of four on the same tracks is one transcode,
 not four. With [Direct Stream](Configuration-Reference#direct_stream) on, most

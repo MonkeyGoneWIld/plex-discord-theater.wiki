@@ -159,6 +159,10 @@ copies the video whenever a player can decode it and only converts the audio,
 which costs the transcoder very little. Re-encodes still happen for the cases listed there,
 so hardware acceleration is still worth having.
 
+With the [ffmpeg engine](FFmpeg-Engine), this container makes the streams
+instead, and Plex's transcoder runs only for the streams ffmpeg leaves to it.
+Keep it working for those.
+
 ### HEVC encoding
 
 For [HEVC transcodes](Configuration-Reference#hevc_transcode), on by default:
@@ -179,6 +183,18 @@ Add the bot's network there, for example the Docker network's subnet, or your
 LAN's if the container uses the host network.
 
 ![Settings → Network → LAN Networks](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/plex-lan.png)
+
+### With the ffmpeg engine
+
+- **Library paths.** ffmpeg opens each file at the path Plex reports for it,
+  which is the folder added under **Settings → Libraries**. Mount the library
+  into this container at the same path, or map Plex's paths onto yours with
+  [`MEDIA_PATH_MAP`](FFmpeg-Engine#library-paths).
+- **What Plex shows.** ffmpeg's streams appear in Plex's dashboard as
+  **Plex Discord Theater**, under `PLEX_TOKEN`'s account, labelled
+  **Direct Play** at the file's own bitrate. Plex can't stop them: stop them
+  from the Activity. See
+  [Plex's dashboard, Tautulli and Tracearr](FFmpeg-Engine#plexs-dashboard-tautulli-and-tracearr).
 
 ### Intro and credit markers
 

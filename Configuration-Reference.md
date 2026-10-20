@@ -272,6 +272,31 @@ of memory, lower both.
 
 ---
 
+## Playback engine
+
+Who makes the streams. Unset, Plex does. `PLAYBACK_ENGINE=ffmpeg` has this
+container make them, from the files themselves, and leaves to Plex any stream
+ffmpeg can't make. It needs the library mounted into the container, and
+`/dev/dri` for Intel Quick Sync. [FFmpeg Engine](FFmpeg-Engine) covers the
+setup and how to check it.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `PLAYBACK_ENGINE` | Plex | `ffmpeg` to make streams in this container |
+| `MEDIA_PATH_MAP` | none | `Plex's path=>the path here`, comma-separated, for a library mounted at other paths than Plex's |
+| `FFMPEG_HWACCEL` | `auto` | `auto` or `qsv`: Intel Quick Sync when it works, else the CPU. `none`: the CPU |
+| `FFMPEG_HWACCEL_DEVICE` | `/dev/dri/renderD128` | The render node Quick Sync runs on |
+| `FFMPEG_MAX_ENCODES` | 4 on the GPU, 2 on the CPU | Re-encodes at once, past which Plex makes the stream. Copies don't count |
+| `FFMPEG_HDR_REENCODE` | `keep` | `keep`: re-encodes for HEVC players stay HDR. `tonemap`: mapped to SDR, as Plex does |
+| `FFMPEG_TONEMAP` | `reinhard` | The curve for streams mapped to SDR: `reinhard`, `mobius`, `hable`, `bt2390`, `linear`, `gamma` or `clip` |
+| `FFMPEG_REPORT_TO_PLEX` | on | Show ffmpeg's streams in Plex's dashboard, Tautulli and Tracearr. `0` turns it off |
+| `FFMPEG_PATH` | the image's ffmpeg | Another ffmpeg, for running from source |
+
+`DIRECT_STREAM`, `DIRECT_STREAM_MAX_KBPS`, `VIDEO_BITRATE_KBPS` and the stream
+caches above apply to ffmpeg's streams as they do to Plex's.
+
+---
+
 ## Optional integrations
 
 Each of these is covered in more detail in

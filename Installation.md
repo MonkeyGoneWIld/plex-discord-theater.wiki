@@ -82,6 +82,7 @@ You should see something like:
 ```text
 [Config] ✓ TMDB   ✓ TVDB   ✓ Requests   ✓ Discover   · VPS relay (P2P mode)   ✓ HEVC   ✓ Direct Stream for files averaging up to 20000 kbps   · Guild allowlist (open to any Discord server)
 [Config] films being played: copied ones kept until the stream ends, 6144 MB in memory (DIRECT_STREAM_MEMORY_MB) and the rest on disk at /data/stream-cache (STREAM_CACHE_DIR); re-encoded ones 2048 MB in memory (TRANSCODE_CACHE_MB), the rest on Plex's disk
+[Config] playback engine: Plex
 ```
 
 A `✓` means that feature is on, a `·` means it is off or not configured.
@@ -89,7 +90,8 @@ HEVC and Direct Stream are on unless set to `0`. Every one of them is
 optional — see [Optional Integrations](Optional-Integrations) and
 [Direct Stream and HEVC](Configuration-Reference#direct-stream-and-hevc). The
 second line says how much memory and disk the films being played may use; see
-[Stream caches](Configuration-Reference#stream-caches).
+[Stream caches](Configuration-Reference#stream-caches). The third says who
+makes the streams: Plex, unless you set up the [ffmpeg engine](FFmpeg-Engine).
 
 Then check it is healthy:
 
