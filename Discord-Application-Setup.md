@@ -201,15 +201,16 @@ application never posts to your server.
 
 Once the backend is running — see [Installation](Installation):
 
-1. Join a voice channel in your server.
-2. Click the **rocket icon** in the channel controls.
+1. Open a voice or text channel in your server. Nobody has to be in a voice
+   call.
+2. Open the **App Launcher**: the rocket icon in a voice channel's controls, or beside the message box in a text channel.
 3. Pick your application from the list.
 4. Use **Invite to Activity** to pull other channel members into the same room.
 
 <img src="https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/discord-launch.png" alt="The Activity's launch card in Discord" width="320">
 
 If it does not appear, work through
-[Troubleshooting](Troubleshooting#the-activity-does-not-appear-in-the-rocket-menu).
+[Troubleshooting](Troubleshooting#the-activity-does-not-appear-in-the-app-launcher).
 
 ---
 

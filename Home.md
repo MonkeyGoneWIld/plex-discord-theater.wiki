@@ -1,8 +1,8 @@
 # Plex Discord Theater
 
 A Discord Activity for synchronized watch parties from your own Plex Media
-Server. One person hosts, playback stays in lockstep for everyone in the voice
-channel, and each viewer picks their own audio track and subtitles.
+Server. One person hosts, playback stays in lockstep for everyone in the room,
+and each viewer picks their own audio track and subtitles.
 
 ![A synchronized Plex watch party running inside Discord](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/player.jpg)
 

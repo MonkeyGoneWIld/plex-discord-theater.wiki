@@ -154,8 +154,8 @@ location / {
 
 ## 6. Launch in Discord
 
-1. Join a voice channel.
-2. Click the **rocket icon**.
+1. Open a voice or text channel in your server.
+2. Open the **App Launcher**: the rocket icon in a voice channel's controls, or beside the message box in a text channel.
 3. Pick your application.
 4. **Invite to Activity** brings other channel members into the same room.
 
@@ -191,7 +191,7 @@ Work down this list. Each step depends on the one above it.
 | Container is up | `docker compose ps` shows `healthy` | [Container will not start](Troubleshooting#the-container-will-not-start) |
 | Plex is reachable | Library appears on the home screen | [Library is empty](Troubleshooting#the-library-is-empty) |
 | HTTPS works | Your public URL loads in a browser | Check your proxy or tunnel |
-| Discord can load it | Activity appears in the rocket menu | [Activity does not appear](Troubleshooting#the-activity-does-not-appear-in-the-rocket-menu) |
+| Discord can load it | Activity appears in the App Launcher | [Activity does not appear](Troubleshooting#the-activity-does-not-appear-in-the-app-launcher) |
 | Playback works | A title plays | [Video will not play](Troubleshooting#video-will-not-play) |
 | Sync works | A second person sees your pauses | [Reconnecting](Troubleshooting#stuck-on-reconnecting) |
 

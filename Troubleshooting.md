@@ -55,11 +55,12 @@ container is the container itself.
 
 ## Discord
 
-### The Activity does not appear in the rocket menu
+### The Activity does not appear in the App Launcher
 
 Work through these in order:
 
-1. **Are you in a voice channel?** Activities only appear there.
+1. **Is the app added to this server?** It appears in the App Launcher of
+   servers it is added to, in voice and text channels alike.
 2. **Does the server have fewer than 25 members?** An unverified app is limited
    to servers under 25 members. See
    [the 25-member limit](Discord-Application-Setup#the-25-member-limit).
@@ -72,8 +73,7 @@ Work through these in order:
 ### "Failed to connect to Discord"
 
 You opened the URL directly in a browser instead of launching it as an Activity
-from a voice channel. The Discord SDK is only available inside the Activity
-iframe.
+from Discord. The Discord SDK is only available inside the Activity iframe.
 
 ### The Activity loads a blank page
 

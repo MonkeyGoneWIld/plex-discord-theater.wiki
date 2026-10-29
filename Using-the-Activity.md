@@ -7,8 +7,11 @@ a watch party, this is the page you want.
 
 ## Joining
 
-1. Join the **voice channel** where the party is happening.
-2. Click the **rocket icon** in the channel controls.
+1. Go to the channel where the party is happening, voice or text. Nobody has
+   to be in a voice call.
+2. Open the **App Launcher** (the rocket icon in a voice channel's controls,
+   or beside the message box in a text channel), or click **Join** on the
+   Activity in the channel.
 3. Pick the Activity.
 
 Everyone in the channel who launches it lands in the **same room**
@@ -308,7 +311,7 @@ its artwork and how far through it the room is:
 
 ![The Watching card on a Discord profile](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/presence-profile.png)
 
-The invitation in the voice channel shows the title and the time too:
+The invitation in the channel shows the title and the time too:
 
 ![The invitation in the channel, with the title and time](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/presence-invite.png)
 
