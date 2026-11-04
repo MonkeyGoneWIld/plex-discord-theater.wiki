@@ -1,357 +1,295 @@
 # Using the Activity
 
-The end-user guide. Nothing here needs admin access — if someone invited you to
-a watch party, this is the page you want.
+This guide is for everyone who watches: joining a room, finding something to
+watch, the player, picture-in-picture and your settings. Nothing here needs
+access to the server.
 
----
+## Join a room
 
-## Joining
+1. Open the channel where the watch party is, voice or text. You don't need to
+   join a voice call.
+2. Open the **App Launcher** (the rocket icon in a voice channel's controls, or
+   beside the message box in a text channel), or select **Join** on the
+   Activity shown in the channel.
+3. Select the Activity.
 
-1. Go to the channel where the party is happening, voice or text. Nobody has
-   to be in a voice call.
-2. Open the **App Launcher** (the rocket icon in a voice channel's controls,
-   or beside the message box in a text channel), or click **Join** on the
-   Activity in the channel.
-3. Pick the Activity.
+Everyone in the channel who opens the Activity joins the same room. If a title
+is already playing, you start at the room's position.
 
-Everyone in the channel who launches it lands in the **same room**
-automatically. There is nothing to type and no code to share.
+If the Activity isn't listed, ask the server owner to add you as an
+[app tester](Discord-Application-Setup#6-add-your-viewers-as-app-testers).
 
-If someone is already watching something, you join them mid-film at the right
-position.
-
-> **Not seeing the Activity?** You probably need to be added as an app tester —
-> ask whoever runs the server, and point them at
-> [Adding app testers](Discord-Application-Setup#adding-app-testers).
-
----
-
-## Finding something to watch
-
-**Home** shows the same rows Plex generates — Continue Watching, recently added,
-and its recommendation hubs.
+## Find something to watch
 
 ![The home screen](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/home.jpg)
 
-**Search** covers both the local library and Plex Discover. Anything not on the
-server is labelled **Not in library**, and can be
-[requested](Requesting-Titles) if the server has that set up.
-
-**Title pages** show the description, ratings, cast and crew, collections,
-similar titles, the available versions, and the audio and subtitle tracks.
-
-**Episode pages** show the episode's still beside its show, season and
-episode number, the date it aired, and its own IMDb and TMDB ratings, with the
-synopsis, tracks and buttons below.
-
-**Cast pages** list what the server has for that person first, then the rest of
-their filmography.
-
-**Season pages** for TV shows list missing and unaired episodes with their air
-dates, and you can play any available episode straight from there.
+| Page | Shows |
+|---|---|
+| Home | The same rows as Plex: Continue Watching, recently added, and recommendations |
+| Search | Your library and Plex Discover together. Titles the server doesn't have are marked **Not in library**, and can be [requested](Requesting-Titles) when requests are set up. |
+| Title | Description, ratings, cast and crew, collection, similar titles, versions, and audio and subtitle tracks |
+| Episode | The episode's still, its show, season and number, air date, ratings, synopsis and tracks |
+| Season | Every episode, including missing and upcoming ones with their air dates. Available episodes play straight from the list. |
+| Cast and crew | The person's titles on the server first, then the rest of their filmography |
 
 ![A season page](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/season.jpg)
 
----
+## The player
 
-## Playback controls
+![The player](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/player.jpg)
 
-### Everyone
+### Controls for everyone
 
-| Control | What it does |
+| Control | Does |
 |---|---|
-| **Audio track** | Yours alone if you are a viewer or co-host. The host's change also moves everyone still watching the host's tracks |
-| **Subtitle track** | The same as audio |
-| **Subtitle settings** | Nudge out-of-sync subtitles earlier or later, and change their size, position, colour, background and font |
-| **Quality** | **Original**, or **20**, **12**, **10**, **8** or **4 Mbps** (720p) for a slow connection; a lower one is a stream of your own |
-| **Volume** | Yours alone, and it goes to **200%** for quiet mixes |
-| **Stats for nerds** | Whether the video is copied or re-encoded and why, codec, bitrate, frames, audio, subtitles, sync, buffer, connection and peers, with live graphs coloured by health |
-| **Ask to pause / resume** | Politely asks whoever is in control |
+| Audio and subtitles | Choose your own tracks. See [Audio and subtitles](#audio-and-subtitles). |
+| Quality | **Original**, or 20, 12, 10, 8 or 4 Mbps for a slow connection. Affects only you. |
+| Zoom | How the picture fills your screen. See [Zoom](#zoom). |
+| Subtitle timing and look | Move subtitles earlier or later in 50 ms steps, and change their size, position, colour, background and font |
+| Volume | Your own volume, up to 200% for quiet soundtracks |
+| Stats for nerds | Codec, bitrate, frames, audio, subtitles, sync, buffer, connection and peers, and whether the video is copied or re-encoded and why |
+| Ask to pause or resume | Asks the host and co-hosts. See [Ask the host to pause](#ask-the-host-to-pause). |
 
-Audio, subtitles, quality and zoom are under the settings button in the player
-bar; the subtitle timing and look have a button of their own.
+Audio, subtitles, quality and zoom are in the player's settings menu. Subtitle
+timing and look have their own button in the player bar.
 
 | <img src="https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/player-menu-audio.png" alt="The Audio tab" width="200"> | <img src="https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/player-menu-subtitles.png" alt="The Subtitles tab" width="200"> | <img src="https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/player-menu-quality.png" alt="The Quality tab" width="200"> | <img src="https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/player-menu-zoom.png" alt="The Zoom tab" width="200"> |
 | :-- | :-- | :-- | :-- |
 | Audio | Subtitles | Quality | Zoom |
 
-### Host and co-hosts only
+### Controls for the host and co-hosts
 
-| Control | What it does |
+| Control | Does |
 |---|---|
-| **Play / pause** | For the whole room |
-| **Seek** | Everyone follows |
-| **Skip intro / credits** | Everyone follows |
-| **Next / previous episode** | Everyone follows |
-| **Play version** | Pick between multiple versions of a title |
+| Play and pause | For the whole room |
+| Seek | Everyone follows |
+| Skip Intro and Skip Credits | Appear when Plex has detected markers. Everyone follows. |
+| Next and previous episode | Everyone follows |
+| Play Version | Chooses between versions of a title, when there are several |
 
-If you are a viewer, there are no play or skip buttons, and the seek bar can't
-be dragged. That is deliberate — you can see where the room is without being
-able to move it. The raised hand asks for a pause instead.
+A viewer has no play, skip or episode buttons, and the seek bar shows where
+the room is without being draggable. Use **Ask to pause** instead.
 
 ![A viewer's player, with a note that the host paused](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/viewer-player.jpg)
 
 ### Keyboard shortcuts
 
-| Key | Action |
-|---|---|
-| `Space` | Play / pause |
-| `←` / `→` | Skip back / forward 10 seconds |
-| `↑` / `↓` | Volume up / down |
-| `M` | Mute / unmute |
-| `I` | Stats for nerds |
-
-Holding an arrow key stacks the skips into a single seek and shows a running
-total, rather than firing dozens of separate ones.
-
-`Space`, `←` and `→` only do anything if you are the host or a co-host. `↑`,
-`↓`, `M` and `I` are yours regardless.
+| Key | Action | Who |
+|---|---|---|
+| `Space` | Play or pause | Host and co-hosts |
+| `←` and `→` | Back or forward 10 seconds. Holding the key combines the skips into one seek. | Host and co-hosts |
+| `↑` and `↓` | Volume up or down | Everyone |
+| `M` | Mute or unmute | Everyone |
+| `I` | Stats for nerds | Everyone |
 
 ### Phone gestures
 
 | Gesture | Action |
 |---|---|
-| **Single tap** | Show or hide the control bar |
-| **Double-tap left third** | Back 10 seconds |
-| **Double-tap right third** | Forward 10 seconds |
-| **Drag the scrub bar** | Seek, with preview frames |
+| Tap | Show or hide the controls |
+| Double-tap the left third | Back 10 seconds |
+| Double-tap the right third | Forward 10 seconds |
+| Drag the seek bar | Seek, with preview pictures |
 
-Play, pause and episode navigation are the three buttons in the middle of the
-picture on a phone, rather than in the bottom bar.
+On a phone, play, pause and the episode buttons are in the middle of the
+picture.
 
 ![The player on a phone, turned sideways](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/phone-player.jpg)
 
----
+### Next episode and the end of a title
+
+Near the end of an episode, or when its credits start, a **Next Up** card
+offers the next episode. Nothing starts on its own: the host or a co-host
+chooses it. When a title ends with nothing after it, the player closes and
+returns to the library.
 
 ## Picture-in-picture
 
-Press **Back** in the player to keep watching in a small window while you
-browse the library.
+Select **Back** in the player to keep watching in a small window while you
+browse.
 
 ![Picture-in-picture over a title page](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/pip-title.jpg)
 
 | Action | Desktop | Phone |
 |---|---|---|
-| **Move it** | Drag it to any edge | Drag it to any edge |
-| **Resize it** | Drag a corner | Pinch |
-| **Back to full player** | Double-click, or the expand button | Tap |
-| **Close it** | The **X** | The **X** |
+| Move it | Drag it to an edge | Drag it to an edge |
+| Resize it | Drag a corner | Pinch |
+| Return to the full player | Double-click, or the expand button | Tap |
+| Close it | **X** | **X** |
 
-Starting another title from a title page opens it in the full player. The
-next episode, or the host moving the room to another title, stays in the small
-window.
-
-What **Back** does depends on who you are:
+What **Back** does depends on your role:
 
 | You are | Back |
 |---|---|
-| A viewer | Goes to picture-in-picture |
-| The host, watching alone | Goes to picture-in-picture once you have watched a quarter of the title; before that, ends the stream |
-| The host, with others watching | Asks: keep watching in picture-in-picture, or end the stream for everyone |
-| The host, title finished | Ends the stream; there's nothing left to watch |
+| A viewer or co-host | Opens picture-in-picture |
+| The host, and the title has finished | Ends the stream |
+| The host, with others watching | Asks whether to keep watching in picture-in-picture or end the stream for everyone |
+| The host, watching alone | Ends the stream if you have watched less than a quarter of the title; otherwise opens picture-in-picture |
 
 ![The question a host gets when others are watching](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/end-stream.png)
 
-"Watched" here is time spent actually playing the title: paused time and
-skipping ahead don't count.
+"Watched" counts only time spent playing: pauses and skips ahead don't count.
 
----
+Starting another title from a title page opens it in the full player. The
+next episode, or a title the host starts, stays in the small window.
 
-## Popping the Activity out
+## Pop-out windows
 
-Discord reloads the Activity when you pop it out into a window of its own, and
-again when you bring it back. The player comes back where the room is: what it
-had downloaded is kept on your device for the page that replaces it, so it is
-usually playing again within a second or two.
+Discord reloads the Activity when you pop it out into its own window, and again
+when you bring it back. The player returns to the room's position, usually
+within a second or two, because what it had downloaded is kept on your device.
+The room doesn't wait for you, even if you are the host.
 
-Nobody waits for you, the host included; the room plays on. A host alone in the
-room has 30 seconds to come back to the same place before the stream ends.
+In Discord in Firefox, the player loads again from the server, which takes a
+few seconds. Firefox may also refuse to start playback with sound in a new
+window: the player then starts muted with a note to unmute, or, if Firefox
+refuses even that, shows **Click to start**.
 
-Discord in Firefox doesn't let the Activity keep anything, so there the player
-loads again from the server, which takes a few seconds.
+## Zoom
 
----
+In the player's settings, **Zoom** offers **Original**, **Fill Screen**,
+**Match Width**, **Match Height**, **Widescreen (16:9)**, **Ultrawide (21:9)**
+and **Custom Zoom**. It changes only your own picture, and is saved on your
+device for each film or show.
 
-## Video zoom
-
-Open the player's **Settings → Zoom** to choose **Original**, **Fill Screen**, **Match Width**,
-**Match Height**, **Widescreen (16:9)**, **Ultrawide (21:9)**, or **Custom Zoom**.
-Each viewer adjusts only their own picture. Preferences are saved on that device
-per movie or TV show and carry across episodes.
-
-Custom Zoom ranges from **50% to 200%**, in **5% steps**, and starts at **100%**
-when selected. On desktop, use the zoom control beside Settings or hold **Ctrl**
-while scrolling over the video. On mobile, pinch to adjust Custom Zoom; in other
-modes, pinch outward for Fill Screen or inward for Original.
+**Custom Zoom** ranges from 50% to 200% in 5% steps. On a computer, use the
+zoom control beside the settings button, or hold **Ctrl** and scroll over the
+picture. On a phone, pinch to adjust Custom Zoom; in other modes, pinch out
+for **Fill Screen** and in for **Original**.
 
 ![The Custom Zoom control](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/player-menu-custom-zoom.png)
 
----
+## Audio and subtitles
 
-## Asking the host to pause
-
-If you need a break, use the **raised-hand icon** in the control bar, between
-the people list and the stats button.
-
-The host and any co-hosts get a small card asking them to pause or resume. They
-can act on it or ignore it. There is a short cooldown, so it cannot be spammed.
-
-![A request to resume, as the host sees it](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/pause-request.png)
-
-This never pauses anything by itself — it is a request, not a control.
-
----
-
-## Settings
-
-The **Settings** button in the header (the sliders, beside the people list) sets
-what every title starts with for you, on this device:
-
-<img src="https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/settings.png" alt="The Settings panel" width="360">
-
-| Section | What it sets |
-|---|---|
-| **Default quality** | Where every stream starts. Original is the file itself whenever it can be. A quality changed while watching lasts until you close the player |
-| **Volume** | Where the next stream starts, up to 200% |
-| **Subtitles and audio** | A subtitle language (or off, or whatever you last picked), whether to show subtitles **always** or **only when the audio is in another language**, and an audio language or each title's **original language** |
-| **Subtitle look** | Size, position, colour, background, font, bold and italic, with a sample line |
-| **Watch history** | **All watch parties**, or **Only when I host** |
-| **Saved settings** | Reset everything to the defaults |
-
-A language chosen here stays until you change it here; "last picked" follows
-whatever you choose while watching.
-
----
-
-## Subtitles and audio, in more detail
-
-Everyone watching with the same audio track shares one stream, and anyone who
-picks another audio track gets a stream of their own. That is what makes
-independent track selection possible. Two people can watch the same film in
-different languages, in sync, without either of them affecting the other.
-
-Who a change reaches depends on who makes it:
+Who a change reaches depends on your role:
 
 | You are | Changing audio or subtitles |
 |---|---|
-| A viewer or co-host | Moves only you. The player says **Changes apply to you only** |
-| The host | Moves everyone watching exactly what you are (the same audio and subtitles), each at their own quality; they see **Host is switching audio…** or **…subtitles…**. Anyone who picked their own tracks stays where they are. The player says **Changes apply to everyone watching your stream** |
+| A viewer or co-host | Changes only your own. The menu says **Changes apply to you only**. |
+| The host | Also moves everyone watching the same tracks as you, each at their own quality. They see **Host is switching audio…** or **…subtitles…**. Anyone who chose their own tracks keeps them. |
 
-Quality is always yours alone, the host's included.
+Quality is always your own, the host's included.
 
-Text subtitles are drawn by each player, styled the way Plex draws them, so
-picking one doesn't change anybody's stream. Picture subtitles (PGS, VobSub)
-have to be burned into the picture, which means a stream for whoever picks them.
+Viewers on the same audio track share one stream. Choosing another audio
+track gives you a stream of your own, so two people can watch the same film in
+different languages, in sync. Text subtitles are drawn by each player, so they
+never change anyone's stream. A picture subtitle (PGS or VobSub) that must be
+burned into the picture gives you a stream of your own; with the server's
+[FFmpeg engine](FFmpeg-Engine), PGS subtitles are drawn by your player instead.
+
+Your choices carry into the next episode when it has the same tracks, so you
+set them once per series. A commentary track stays with its title only.
 
 ![Subtitles drawn by the player, with their timing and look being adjusted](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/subtitle-look.jpg)
 
-Your choices **carry into the next episode** when the same tracks exist there,
-so you set them once at the start of a series rather than every episode. A
-commentary track you pick stays with that title only.
-
-If subtitles drift, use the **subtitle settings** in the player bar rather than
-re-encoding anything: they shift them in real time.
+If subtitles are out of sync, adjust their timing in the player bar; the change
+applies immediately.
 
 ![Subtitle timing and look](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/subtitle-timing.png)
 
-### Quality and HEVC
+## Quality
 
-Most of the time everyone gets the same picture: the original when the server
-copies it, or the server's re-encode. Two things give one viewer a stream of
-their own without lowering anyone else's:
+Most of the time, everyone sees the same picture. You get a stream of your own,
+without changing anyone else's, when:
 
-- **A lower quality**, picked in the player for a slow connection. After a lot
-  of buffering the player offers one by itself.
-- **A player that can't decode HEVC**, such as Discord in Firefox. It gets an
-  H.264 stream, and everyone else keeps HEVC. Moving to a device that can (the
-  Discord app, say) puts you back on the HEVC stream.
+- **You choose a lower quality** for a slow connection. If playback stalls
+  often, the player suggests one (**Buffering a lot?**).
+- **Your player can't decode the room's video**, such as HEVC in Discord in
+  Firefox. You receive H.264 while everyone else keeps HEVC.
 
----
+A quality you choose lasts for the title and the next episodes of its show,
+through a pop-out or a short break. After 30 minutes away, it returns to your
+default from **Settings**. See
+[Streaming and Quality](Streaming-and-Quality#quality) for details.
 
-## Watched status and the watchlist
+## Ask the host to pause
 
-**Mark watched** is on every title page. On a show you can apply it to a single
-episode, a whole season, or the entire series.
+Select the raised-hand button in the control bar to ask for a pause or a
+resume. The host and co-hosts see a card and decide whether to act on it. It
+never pauses anything by itself, and you can send one request every few
+seconds.
 
-If you have [linked your Plex account](Personal-Plex-Sync), this writes through
-to *your* Plex account. If you have not, it is tracked locally for you.
+![A request to resume, as the host sees it](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/pause-request.png)
 
-A title counts as watched once the credits start, or, for titles Plex has no
-credits marker for, once you pass the server's watched percentage (90% by
-default).
+## Suggest a title
 
-A file that holds two episodes (S02E18-E19) plays as one: both are marked
-watched, **Next** skips past both, and the player shows both titles.
+Open a title and use the suggest button to propose it to the host. The host
+sees a banner: selecting it opens the title, and **Dismiss** clears it. Only
+the host decides what plays.
 
-To keep watch parties you join as a viewer out of your history, open
-**Settings → Watch history** (or **History settings** on the History tab) and
-choose **Only when I host**.
+## Settings
+
+**Settings** in the header (the sliders, beside the people list) sets what
+every title starts with for you, on this device.
+
+<img src="https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/settings.png" alt="The Settings panel" width="360">
+
+| Section | Sets |
+|---|---|
+| Default quality | The quality every title starts at. **Original** is the file itself whenever possible. |
+| Volume | The volume the next title starts at, up to 200% |
+| Subtitles and audio | A subtitle language (or off, or your last choice); whether to show subtitles always or only when the audio is in another language; and an audio language, or each title's original language |
+| Subtitle look | Size, position, colour, background, font, bold and italic, with a sample line |
+| Watch history | **All watch parties**, or **Only when I host** |
+| Saved settings | Reset everything to the defaults |
+
+A language chosen here stays until you change it here. "Last choice" follows
+what you pick while watching.
+
+## Watched status, history and Watchlist
+
+**Mark watched** is on every title page. For a show, you can apply it to an
+episode, a season or the whole show. If you have
+[linked your Plex account](Personal-Plex-Sync), it is saved to your Plex
+account; otherwise the Activity keeps it for you.
+
+A title counts as watched when its credits start, or, for a title without a
+credits marker, past the Plex server's **Video played threshold** (90% by default). A file
+that holds two episodes plays as one: both are marked watched, and **Next**
+skips past both.
+
+To keep watch parties you join as a viewer out of your history, choose **Only
+when I host** under **Settings → Watch history**, or under **History
+settings** on the History tab.
 
 ![The History tab, with History settings](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/history.jpg)
-
-Linked users also get a **Watchlist** tab backed by their Plex Universal
-Watchlist, and can add or remove titles from any detail page.
-
----
-
-## Suggesting something
-
-Any viewer can queue a title for the host — open a title and use the suggest
-control. The host sees it in a banner at the top of the page: clicking it
-opens the title, and **Dismiss** clears it.
-
-It is a suggestion, not a command. Only the host decides what plays.
-
----
 
 ## What Discord shows
 
 While the room plays, your Discord profile shows **Watching** with the title,
-its artwork and how far through it the room is:
+its artwork and the room's progress. The invitation in the channel shows the
+title and time as well.
 
 ![The Watching card on a Discord profile](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/presence-profile.png)
-
-The invitation in the channel shows the title and the time too:
 
 ![The invitation in the channel, with the title and time](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/presence-invite.png)
 
 To show a plain watching status instead, open **People** and turn off **Show
-media details on Discord**. It is saved on this device and changes only your
-own status; artwork Discord already fetched may stay in its cache for a while.
+media details on Discord**. This is saved on your device and affects only your
+own status. Artwork Discord has already fetched may remain in its cache for a
+while.
 
 ![The Show media details on Discord setting in People](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/presence-toggle.png)
 
----
+## Messages you may see
 
-## Roles
-
-Briefly, since it comes up:
-
-- The **host** controls the timeline.
-- **Co-hosts** can also pause, resume, seek and change episode.
-- **Viewers** watch, pick their own tracks, suggest titles, and can ask for a
-  pause.
-
-The host can promote someone to co-host, or hand over the host role entirely. If
-the host leaves, the role passes automatically — a co-host first, then whoever
-has been in the room longest.
-
-Full detail: [Hosts, Co-hosts and Viewers](Roles-and-Permissions).
-
----
-
-## When something goes wrong
-
-| You see | What it means |
+| Message | Meaning |
 |---|---|
-| **Reconnecting…** | The room connection dropped. Your video keeps playing while it retries. |
-| **Session expired** | The server restarted. Close and reopen the Activity. |
-| **Unknown instance** | Discord's registration went stale. Close and reopen the Activity. |
-| **Host is seeking…** | The host skipped, and your player is loading the new place. |
-| **Host is switching audio…** | The host changed tracks, and your player is moving onto their new stream. |
-| **Buffering…** | Your connection fell behind the stream. Everyone else keeps watching, and your picture comes back where the room is. If it keeps happening, the player offers a lower quality. |
-| An **amber** or **red** connection in Stats for nerds | Amber: the buffer is filling slowly or running down. Red: playback is about to stop for it. |
+| **Reconnecting to the watch party… (playback continues locally)** | The connection to the room dropped. Your video keeps playing while it reconnects. |
+| **Connection lost**, with **Reconnect** | Reconnecting failed. Select **Reconnect**. |
+| **Stream interrupted — Reconnecting...** | The video stream stopped. The player is restarting it where you were. |
+| **Stream lost**, with **Retry** and **Go Back** | The stream couldn't be restarted. Select **Retry**, or go back and start the title again. |
+| **Host is seeking…** | The host skipped, and your player is loading the new position. |
+| **Host is switching audio…** | The host changed tracks, and your player is moving to the new stream. |
+| **Buffering a lot?** | Playback has stalled several times. **Try** switches to the suggested quality; **Not now** hides the suggestion for 10 minutes. |
+| **Your stream can't keep up** | Your own stream (for your own tracks) is falling behind. **Switch to the host's** moves you to the host's stream; **Keep waiting** stays. |
+| **Session expired** | Your sign-in is older than 24 hours. Close the Activity and open it again. |
+| **Unknown instance** | Discord's record of this Activity window is out of date. Close the Activity and open it again. |
 
 ![Host is seeking…, with the seek bar on where the host is going](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/loading.jpg)
 
-Anything more stubborn: [Troubleshooting](Troubleshooting).
+For anything else, see [Troubleshooting](Troubleshooting).
+
+## Next
+
+→ [Roles and Permissions](Roles-and-Permissions)

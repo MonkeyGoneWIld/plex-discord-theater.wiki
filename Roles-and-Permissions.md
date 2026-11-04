@@ -1,121 +1,110 @@
-# Hosts, Co-hosts and Viewers
+# Roles and Permissions
 
-Who can do what, and how the roles move around.
+Each room has one host, any number of co-hosts, and viewers. This page lists
+what each role can do and how the host role moves between people.
 
----
-
-## The three roles
+## What each role can do
 
 | | Host | Co-host | Viewer |
 |---|---|---|---|
-| Play / pause the room | ✅ | ✅ | — |
+| Play and pause the room | ✅ | ✅ | — |
 | Seek | ✅ | ✅ | — |
-| Skip intro / credits | ✅ | ✅ | — |
-| Change episode | ✅ | ✅ | — |
+| Skip intro and credits | ✅ | ✅ | — |
+| Change episode, or play the next queued title | ✅ | ✅ | — |
 | Start a different title | ✅ | — | — |
 | Manage the queue | ✅ | — | — |
-| Promote / demote co-hosts | ✅ | — | — |
+| Make or remove co-hosts | ✅ | — | — |
 | Hand over the host role | ✅ | — | — |
-| End the session | ✅ | — | — |
-| Pick own audio / subtitles | ✅ | ✅ | ✅ |
-| Move everyone on their tracks to new audio / subtitles | ✅ | — | — |
-| Own volume | ✅ | ✅ | ✅ |
-| Own quality | ✅ | ✅ | ✅ |
-| Stats for nerds | ✅ | ✅ | ✅ |
+| End the stream for everyone | ✅ | — | — |
+| Move everyone on their tracks to new audio or subtitles | ✅ | — | — |
+| Choose their own audio, subtitles, quality and volume | ✅ | ✅ | ✅ |
 | Suggest a title | ✅ | ✅ | ✅ |
-| Ask for a pause | ✅ | ✅ | ✅ |
+| Ask for a pause or resume | ✅ | ✅ | ✅ |
+| Stats for nerds | ✅ | ✅ | ✅ |
 
-The dividing line: **co-hosts drive the current title, the host chooses what the
-title is.**
+Co-hosts control the title that is playing; the host decides which title plays.
+A co-host's episode change is carried out by the host's player.
 
----
+## Who is host
 
-## Becoming the host
+The person who opens the Activity first in a channel is the host. After that,
+the role moves in three ways.
 
-The **first person to launch** the Activity in a channel becomes the host.
+### The host hands it over
 
-After that, the role moves in one of three ways:
-
-**Deliberately.** The host opens the people list and hands the role to someone
-else.
-
-**By promotion.** The host makes someone a co-host, which grants transport
-control without giving up the room.
+The host opens the people list and selects **Make host** beside someone. The
+same list makes people co-hosts, up to 50 per room.
 
 ![The people list, with Co-host and Make host beside a viewer](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/people.png)
 
-**Automatically, when the host leaves.** The room picks a successor rather than
-collapsing — a co-host first, then whoever has been watching longest, and within
-each group whoever joined earliest.
+### The host leaves
 
-That ordering is deliberate: it avoids handing the room to somebody who joined
-thirty seconds ago and is not watching.
+When the host leaves, the room promotes someone straight away, in this order:
 
----
+1. Someone watching the same stream as the host, so nobody's playback
+   restarts
+2. A co-host
+3. Someone who is watching
+4. Whoever joined earliest
 
-## What a co-host is for
+### The host comes back
 
-Two common cases:
+- **Within 15 seconds:** a host who drops out briefly, for example on a
+  connection blip or a pop-out, gets the host role back.
+- **Within 30 seconds, in a new Activity window:** when the host closes the
+  Activity and opens it again in the same channel while the room is empty,
+  the room and its stream carry over to the new window.
 
-- **Bathroom breaks.** Someone else can pause without hunting for you.
-- **Long series nights.** Whoever is most awake advances episodes.
+## Co-hosts
 
-Co-hosts cannot start a *different* title, clear the queue, or change roles.
-Those stay with the host, so the room cannot be hijacked by someone you gave
-pause rights to.
+Two common uses:
 
----
+- **Breaks.** Someone else can pause without waiting for the host.
+- **Series nights.** Whoever is most awake moves to the next episode.
+
+Co-hosts can't start a different title, manage the queue or change roles, so
+nobody can take over the room by being given pause rights.
 
 ## Asking for a pause
 
-Viewers get a **raised-hand icon** in the control bar. Pressing it sends a small
-card to the host and every co-host asking them to pause or resume.
+Every viewer has a raised-hand button in the control bar. It sends the host and
+co-hosts a card asking them to pause or resume.
 
-- It does not pause anything by itself.
-- Only people who can actually act on it see the card.
-- There is a cooldown, so it cannot be used to spam the host.
-- The card disappears on its own after a while if nobody acts.
+- It never pauses anything by itself.
+- Only people who can act on it see the card.
+- A viewer can send one request every 5 seconds.
+- The card disappears after a while if nobody acts on it.
 
 ![A request to resume, as the host sees it](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/pause-request.png)
 
----
+## Roles and streams
 
-## Streams versus roles
+Being host is about who controls the room. Streams are separate: a room can
+have several at once, one for each combination of audio track, burned-in
+subtitle and quality that someone is watching, and each is kept running by
+one of the people watching it.
 
-Worth understanding, because it explains some behaviour that otherwise looks
-odd.
+When that person leaves, someone else on the same stream takes it over, so a
+host change doesn't restart anybody's stream. A viewer's own stream is kept
+for 15 seconds after they leave, so a quick reconnect continues it. A stream
+nobody watches is stopped after 5 minutes.
 
-Being the **host** is a room role — who is allowed to press pause. Driving a
-**stream** is separate. A room can have several streams at once, one for each
-audio track, picture subtitle and quality somebody is watching, and each is
-kept going by one of the people on it.
+## Ending the stream
 
-When that person leaves, someone else on the same stream takes it over, so
-nobody's player restarts. A host who leaves hands the room to someone else in
-the same way, preferring someone who is watching. A stream nobody is on any
-more is stopped a few minutes later, so coming back out of the browser to it is
-instant.
+The host ends the stream for everyone with **End stream**, which stops it on
+the server and returns everyone to the library.
 
-The practical consequence: **a host change no longer restarts anybody's
-stream.** A player whose own connection was behind may still buffer briefly. If
-it lasts much longer, see
-[Troubleshooting](Troubleshooting#buffering-when-the-host-changes).
-
----
-
-## Ending a session
-
-The host can end the session explicitly, which stops the transcode on the Plex
-server and returns everyone to the browser.
-
-The host leaving the player can end it too. **Back** ends it when they have
-finished the title, or are watching alone and have played less than a quarter
-of it. With others watching, Back asks first: keep watching in
-picture-in-picture, or end the stream for everyone. Closing picture-in-picture
-ends it as well, asking first when others are watching and the title isn't
-finished. See [Picture-in-picture](Using-the-Activity#picture-in-picture).
+The host's **Back** button also ends it in two cases: when the title has
+finished, and when the host is watching alone and has played less than a
+quarter of it. With others watching, **Back** asks first, offering **Use
+picture in picture** or **End stream**. Closing picture-in-picture works the
+same way. See [Picture-in-picture](Using-the-Activity#picture-in-picture).
 
 ![The question a host gets when others are watching](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/end-stream.png)
 
-If everyone simply closes the Activity, the session is cleaned up on its own
-shortly afterwards.
+If everyone closes the Activity, the room is kept for 30 seconds in case
+someone comes back, and its streams are then stopped.
+
+## Next
+
+→ [Personal Plex Sync](Personal-Plex-Sync)

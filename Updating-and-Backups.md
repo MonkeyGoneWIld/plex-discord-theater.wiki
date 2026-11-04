@@ -1,8 +1,21 @@
 # Updating and Backups
 
----
+How to update the server, change its settings, roll back, and back up its
+data.
 
-## Updating
+## Update
+
+### With the published image
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+The `latest` tag always points to the newest release. If your compose file
+pins a version, such as `2.0.0`, change it to the new version first.
+
+### From source
 
 ```bash
 cd plex-discord-theater
@@ -10,137 +23,163 @@ git pull
 docker compose up -d --build
 ```
 
-`--build` is what picks up the new client bundle after a `git pull`. Changing
-*configuration* needs only a restart — settings are read at runtime.
+`--build` rebuilds the image, including the player that Discord loads.
 
-Then confirm it came back:
+### After updating
+
+1. Run `docker compose ps`. After about 30 seconds the container should show
+   `healthy`. If it doesn't, see
+   [Troubleshooting](Troubleshooting#the-container-is-unhealthy-or-keeps-restarting).
+2. Ask anyone who had the Activity open to close it and open it again, which
+   loads the new version.
+
+Restarting the server interrupts watch parties in progress for a few seconds.
+Players reconnect on their own and the stream restarts where it was. Sign-ins
+are stored for 24 hours and survive a restart, so nobody has to authorize the
+Activity again. To avoid interrupting anyone, update between watch parties.
+
+## Change a setting
+
+Edit the value in your compose file or `.env`, then run:
 
 ```bash
-docker compose ps
-docker compose logs | grep Config
+docker compose up -d
 ```
 
-### After an update
+Compose recreates the container with the new values. `docker compose restart`
+does not: it restarts the container with the values it already had.
 
-Ask everyone to **close and reopen the Activity**. Sessions do not survive a
-server restart, and they will otherwise see "Session expired" mid-browse.
+Every setting is described in the
+[Configuration Reference](Configuration-Reference).
 
-### If an update breaks something
+## Roll back
 
-Roll back to the previous release tag:
+With the published image, set the previous version in your compose file, for
+example `ghcr.io/monkeygonewild/plex-discord-theater:2.0.0`, then run
+`docker compose up -d`.
+
+From source:
 
 ```bash
 git checkout v2.0.0
 docker compose up -d --build
 ```
 
-Your data is in a Docker volume and is not touched by this.
+The data volume isn't changed by either. Back it up before updating if you
+may want to roll back.
 
----
+## What the server stores
 
-## What persists
+Everything is in the data folder, `/data` in the container. The compose file
+keeps it in the `app-data` volume.
 
-Everything lives in SQLite under the container's data volume:
+| File or folder | Holds | Back it up |
+|---|---|---|
+| `plex-accounts.sqlite` | Linked Plex accounts, with their tokens encrypted | Yes |
+| `watch-history.sqlite` | The Activity's watch history and history settings | Yes |
+| `instances.sqlite` | Each Activity window's channel and host | Optional |
+| `sessions.sqlite` | Sign-ins, each valid for 24 hours | Optional |
+| `detail-cache.sqlite` | Title details from Plex Discover, TMDB and TVDB | No: cache warming rebuilds it |
+| `thumb-cache.sqlite` | Artwork, up to `THUMB_CACHE_MAX_SIZE` (10 GB) | No: fetched again when needed |
+| `subtitles.sqlite` | Text subtitles read out of media files | No |
+| `previews/` | Seek-bar previews made by the FFmpeg engine, up to `FFMPEG_PREVIEWS_MAX_GB` (20 GB) | No |
+| `subtitles-pgs/` | Picture subtitles read out of media files by the FFmpeg engine, up to `FFMPEG_PGS_MAX_GB` (2 GB) | No |
+| `subtitle-fonts/` | Fonts read out of media files for styled subtitles | No |
+| `stream-cache/` | Copied films while they play | No: emptied at every start |
+| `diagnose/` | Reports from the FFmpeg diagnosis script | No |
+| `logs/` | The server's logs | No |
 
-| Data | Notes |
-|---|---|
-| Sessions | Short-lived; lost on restart, which is fine |
-| Room and instance registrations | Rebuilt as people rejoin |
-| Local watch history | For users who have **not** linked a Plex account |
-| Linked Plex account tokens | **Encrypted at rest** |
-| Title details cache | Rebuilt by cache warming; safe to lose |
-| Artwork cache | Regenerates itself; safe to lose |
+Rooms are kept in memory and aren't stored.
 
-This survives container rebuilds. It does not survive deleting the volume.
-
-The **stream cache** (`stream-cache` in the data folder, or wherever
-`STREAM_CACHE_DIR` points) is not kept: it holds copied films only while they
-play, each stream's folder goes when it ends, and the whole folder is cleared
-when the server starts.
-
----
-
-## Backups
-
-The thing genuinely worth backing up is **linked account records and local watch
-history**. Everything else regenerates.
-
-```bash
-docker compose stop
-docker run --rm -v plex-discord-theater_data:/data -v "$PWD:/backup" \
-  alpine tar czf /backup/theater-data.tar.gz --exclude=stream-cache -C /data .
-docker compose start
-```
-
-Adjust the volume name to match your `docker-compose.yml`. The `--exclude`
-leaves out the stream cache, which can be tens of gigabytes if the server
-stopped mid-film and is cleared at the next start anyway.
-
-### Restoring
-
-```bash
-docker compose stop
-docker run --rm -v plex-discord-theater_data:/data -v "$PWD:/backup" \
-  alpine sh -c "rm -rf /data/* && tar xzf /backup/theater-data.tar.gz -C /data"
-docker compose start
-```
-
-### Back up `.env` too
-
-It holds your Discord secret and Plex tokens. Keep a copy somewhere safe and
-**not** in the repository.
-
-> [!IMPORTANT]
-> If `PLEX_LINK_SECRET` is unset, linked Plex tokens are encrypted with
-> `DISCORD_CLIENT_SECRET`. Restoring a backup after rotating that secret leaves
-> every linked account undecryptable, and users must relink. Set
-> [`PLEX_LINK_SECRET`](Configuration-Reference#plex_link_secret) explicitly and
-> keep it with your backups.
-
----
-
-## Housekeeping
+The server tidies the folder a minute after it starts and then once a day. It
+deletes diagnosis reports older than 14 days, picture subtitles nobody has
+played for 60 days, and empty folders left in the stream cache.
 
 ### Logs
 
-Rotated at 64 MB and kept for 7 days by default. Tune with `LOG_MAX_FILE_MB` and
-`LOG_RETENTION_DAYS`.
-
-Pull them out with:
+The server writes a log file per day. A file that reaches 64 MB continues in a
+new one, and logs are kept for 7 days. `LOG_MAX_FILE_MB` and
+`LOG_RETENTION_DAYS` change these. To copy the logs out of the container:
 
 ```bash
 docker cp plex-discord-theater:/data/logs ./logs
 ```
 
-### Artwork cache
+### Disk space
 
-Capped at 10 GB by default (`THUMB_CACHE_MAX_SIZE`). It manages itself; deleting
-it just means posters reload once.
-
-### Stream cache
-
-Copied films past `DIRECT_STREAM_MEMORY_MB` while they play, up to 13.5 GB an
-hour for a 30 Mbps Blu-ray, with no limit but the disk. It empties itself as
-streams end. If the data volume is on a small or slow disk, point
-`STREAM_CACHE_DIR` at an SSD; see
+Streams are the largest use of disk. Copied films are kept in memory up to
+6 GB for all streams together, and on disk after that, at up to about 11 GB an
+hour for a 25 Mbps film. The FFmpeg engine writes its streams to the same
+folder. Each stream's files are removed when it ends. If the data volume is on
+a small or slow disk, move them to an SSD with `STREAM_CACHE_DIR`; see
 [Stream caches](Configuration-Reference#stream-caches).
 
-### Checking disk use
+To see how much the volume uses:
 
 ```bash
-docker system df -v | grep plex-discord-theater
+docker system df -v | grep app-data
 ```
 
----
+## Back up
 
-## Moving to another machine
+The data that can't be rebuilt is linked Plex accounts and watch history.
+The rest is cache. This backup leaves out the largest caches.
 
-1. Back up the data volume, as above.
-2. Copy `.env` across.
-3. Clone the repository on the new host.
-4. Restore the volume.
-5. `docker compose up -d --build`.
-6. Repoint DNS or your tunnel at the new host.
+1. Find the volume's full name. Compose adds the project name, which is usually
+   the name of the folder that holds the compose file:
+
+   ```bash
+   docker volume ls | grep app-data
+   ```
+
+2. Stop the server, archive the volume, and start the server again. Replace
+   `theater_app-data` with the name from step 1:
+
+   ```bash
+   docker compose stop
+   docker run --rm -v theater_app-data:/data -v "$PWD:/backup" alpine \
+     tar -czf /backup/theater-data.tar.gz \
+     --exclude=stream-cache --exclude=previews --exclude=subtitles-pgs \
+     --exclude='thumb-cache.sqlite*' -C /data .
+   docker compose start
+   ```
+
+This writes `theater-data.tar.gz` to the current folder.
+
+Keep a copy of your compose file and `.env` with the backup, somewhere private:
+they hold your Discord secret and Plex tokens.
+
+> [!IMPORTANT]
+> Linked Plex tokens are encrypted with `PLEX_LINK_SECRET`, or, when that isn't
+> set, with `DISCORD_CLIENT_SECRET`. Restored with a different value, the
+> tokens can't be read, and everyone has to link their Plex account again.
+> Set [`PLEX_LINK_SECRET`](Configuration-Reference#plex-accounts) and keep it
+> with your backups.
+
+## Restore
+
+```bash
+docker compose stop
+docker run --rm -v theater_app-data:/data -v "$PWD:/backup" alpine \
+  sh -c "rm -rf /data/* && tar -xzf /backup/theater-data.tar.gz -C /data"
+docker compose start
+```
+
+The caches left out of the backup fill again as they are used.
+
+## Move to another machine
+
+1. Back up the data volume on the old machine.
+2. Copy the backup, your compose file and `.env` to the new machine.
+3. On the new machine, run `docker compose up -d` once to create the volume,
+   then restore the backup into it.
+4. For the [FFmpeg engine](FFmpeg-Engine#set-it-up), mount the library and GPU
+   again on the new machine.
+5. Point your domain or tunnel at the new machine.
 
 If the public address changes, update the URL mapping in the Discord Developer
-Portal and both `REDIRECT_URI` and `ALLOWED_ORIGINS`.
+Portal, and `REDIRECT_URI` and `ALLOWED_ORIGINS`.
+
+## Next
+
+→ [Local Development](Local-Development)

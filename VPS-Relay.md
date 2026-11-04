@@ -1,145 +1,121 @@
 # VPS Relay
 
-Optional. Lets your home server upload **one** copy of the stream while a VPS
-fans it out to everyone watching.
+The relay is optional. With it, your home server uploads each stream once to a
+VPS, and the VPS serves everyone watching.
 
-> [!NOTE]
-> The full step-by-step — VPS provisioning, DNS, SSL, the complete nginx
-> configuration and Cloudflare rules — lives in
-> [`docs/vps-relay-setup.md`](https://github.com/MonkeyGoneWIld/plex-discord-theater/blob/main/docs/vps-relay-setup.md)
-> in the repository, and is kept alongside the code it configures. This page
-> covers what it is, whether you need it, and how to decide.
+This page explains when you need it and how to connect it. The step-by-step
+VPS setup (provisioning, DNS, certificates, the complete nginx configuration
+and Cloudflare rules) is in
+[`docs/vps-relay-setup.md`](https://github.com/MonkeyGoneWIld/plex-discord-theater/blob/main/docs/vps-relay-setup.md)
+in the repository.
 
----
+## How it works
 
-## The problem it solves
+Without the relay, every viewer downloads the stream from your home server,
+so your upload grows with the room. Viewers on the same stream share some
+segments peer to peer, but that depends on their connections.
 
-By default every viewer downloads the stream from your home server. Players on
-the same stream share some segments peer-to-peer once their buffers are full,
-but that depends on their connections, so upload still scales with the room:
-
-| Viewers | At 8 Mbps each |
+| Viewers | Upload at 20 Mbps each |
 |---|---|
-| 1 | 8 Mbps |
-| 5 | 40 Mbps |
-| 10 | **80 Mbps** |
+| 1 | 20 Mbps |
+| 5 | 100 Mbps |
+| 10 | 200 Mbps |
 
-Most home connections cannot do that, and even if yours can, it leaves nothing
-for anyone else using Plex. With [Direct Stream](Configuration-Reference#direct_stream)
-on, a copied film is the file's own bitrate, often 20 to 30 Mbps for a
-Blu-ray, which makes the relay worth more.
+With the relay, the VPS fetches each segment from your server once, caches it,
+and serves it to every viewer:
 
-With the relay, your home server uploads **one** stream to the VPS. The VPS
-serves everyone from its own connection.
+```text
+Without the relay:
+  Plex ──► Activity server ──► Viewer 1
+                           ──► Viewer 2
+                           ──► Viewer 3
+  Home upload: viewers × bitrate
 
-```
-Without relay:
-  Plex (home) ──► Activity (home) ──► Viewer 1
-                                 ──► Viewer 2
-                                 ──► Viewer 3
-  Home upload: N × bitrate
-
-With relay:
-  Plex (home) ──► Activity (home) ──► VPS (nginx cache) ──► Viewer 1
-                                                       ──► Viewer 2
-                                                       ──► Viewer 3
-  Home upload: 1 stream
+With the relay:
+  Plex ──► Activity server ──► VPS (nginx cache) ──► Viewer 1
+                                                 ──► Viewer 2
+                                                 ──► Viewer 3
+  Home upload: one copy of each stream
 ```
 
-Manifests still come from your server directly — they are about 2 KB each, so
-they cost nothing.
-
----
+Playlists still come from your server directly; they are a few kilobytes each.
+While the relay is on, peer-to-peer sharing is turned off, because the relay
+replaces it.
 
 ## Do you need it?
 
-| Your situation | Recommendation |
+| Situation | Recommendation |
 |---|---|
-| One or two viewers | No. Not worth the complexity. |
-| Three or four viewers, decent upload | Probably not. Try lowering `VIDEO_BITRATE_KBPS` first. |
-| Five or more viewers | Yes. |
-| Tight home upload at any size | Yes, or accept lower quality. |
-| Other people rely on your Plex during parties | Yes. |
+| One or two viewers | No |
+| Three or four viewers with a fast upload | Usually not. Lower the [bitrate limits](Streaming-and-Quality#choosing-the-bitrate-limits) first. |
+| Five or more viewers | Yes |
+| A slow upload, at any room size | Yes, or lower the quality |
+| Other people use your Plex during watch parties | Yes |
 
-The cheaper thing to try first is always
-[`VIDEO_BITRATE_KBPS`](Configuration-Reference#video-quality), with
-[`DIRECT_STREAM_MAX_KBPS`](Configuration-Reference#direct_stream_max_kbps) for
-copies. Halving the bitrate halves the problem, and for many rooms that is
-enough.
-
----
+Lowering `VIDEO_BITRATE_KBPS` and `DIRECT_STREAM_MAX_KBPS` is the simpler
+first step: halving them halves your upload.
 
 ## What you need
 
-- A **VPS** with good bandwidth. The reference guide uses Hetzner; anything with
-  a 1 Gbps port is fine. This does not need to be powerful — it caches and
-  serves, it does not transcode.
-- A **subdomain** pointing at it, e.g. `theater.example.com`
-- **nginx** on the VPS
-- **SSL**, via Let's Encrypt
+- A VPS with a fast network connection. It caches and serves files and does
+  no encoding, so a small one with a 1 Gbps port is enough.
+- A subdomain pointing at it, for example `relay.example.com`.
+- nginx on the VPS, with a certificate from Let's Encrypt.
 
----
+## Connect it
 
-## Configuration on this side
+### 1. Set up the VPS
 
-Once the VPS is set up, two variables:
+Follow
+[`docs/vps-relay-setup.md`](https://github.com/MonkeyGoneWIld/plex-discord-theater/blob/main/docs/vps-relay-setup.md).
 
-```env
-VPS_RELAY_URL=https://theater.example.com
-VPS_RELAY_KEY=a_long_random_shared_secret
-```
-
-Generate the key with:
+### 2. Create the shared key
 
 ```bash
 openssl rand -hex 32
 ```
 
-The same value goes in the nginx configuration on the VPS. It authenticates the
-relay to your backend so the segment endpoint is not open to the world.
+The same key goes in the VPS's nginx configuration and in the server's
+settings. It proves to your server that segment requests come from the relay.
 
-Setting these also **disables peer-to-peer sharing**, which the relay makes
-unnecessary.
+### 3. Configure the server
 
----
+```yaml
+      VPS_RELAY_URL: "https://relay.example.com"
+      VPS_RELAY_KEY: "the-key-from-step-2"
+```
 
-## The Discord bit people forget
+The relay is used only when both settings are set. Recreate the container
+with `docker compose up -d`.
 
-Add a **second URL mapping** in the Discord Developer Portal:
+### 4. Add the Discord URL mapping
+
+In the Discord Developer Portal, under **Activities → URL Mappings**, add:
 
 | Prefix | Target |
 |---|---|
-| `/theater` | `theater.example.com` |
+| `/theater` | `relay.example.com` |
 
-Without it, Discord's proxy blocks the relay's segments and playback fails with
-no clear error. This is the most common relay setup mistake.
+Without it, Discord's proxy blocks the segments the relay serves, and playback
+fails without a clear error.
 
----
+## Check it
 
-## Verifying it works
-
-Start a stream and check that segments are being served by the VPS rather than
-your home connection — the **stats for nerds** panel (`I` during playback) shows
-where segments are coming from.
-
-On the VPS, nginx access logs should show segment requests with cache hits after
-the first viewer.
-
----
+- The startup summary shows `✓ VPS relay`.
+- In the player, **Stats for nerds** (**I**) shows the segment source as
+  **VPS relay (HTTP)**.
+- On the VPS, nginx's access log shows segment requests, with cache hits after
+  the first viewer.
 
 ## Troubleshooting
 
 | Symptom | Cause |
 |---|---|
-| Segments return **403** | Key mismatch, or Cloudflare blocking the VPS IP |
-| Segments return **502** | VPS cannot reach your backend — DNS, firewall, proxy |
-| Playback stutters | nginx is proxying to Plex directly instead of through the Activity backend |
-| Discord blocks segments | Missing `/theater` URL mapping |
+| Segments return 403 | The key differs between the VPS and the server, or Cloudflare blocks the VPS's address |
+| Segments return 502 | The VPS can't reach your server: check DNS, the firewall and the proxy |
+| Playback stutters | nginx on the VPS proxies to Plex directly instead of to the Activity server |
+| Segments are blocked inside Discord | The `/theater` URL mapping is missing |
 
-More in [Troubleshooting](Troubleshooting#vps-relay).
+## Next
 
----
-
-## Full setup guide
-
-→ [`docs/vps-relay-setup.md`](https://github.com/MonkeyGoneWIld/plex-discord-theater/blob/main/docs/vps-relay-setup.md)
+→ [qBittorrent Manager API](qBittorrent-Manager-API)

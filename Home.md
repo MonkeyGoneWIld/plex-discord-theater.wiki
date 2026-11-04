@@ -1,84 +1,58 @@
 # Plex Discord Theater
 
-A Discord Activity for synchronized watch parties from your own Plex Media
-Server. One person hosts, playback stays in lockstep for everyone in the room,
-and each viewer picks their own audio track and subtitles.
+Plex Discord Theater is a Discord Activity for watch parties from your own Plex
+Media Server. One person hosts, playback stays in sync for everyone in the
+room, and each viewer chooses their own audio track, subtitles and quality.
 
-![A synchronized Plex watch party running inside Discord](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/player.jpg)
+![A watch party running inside Discord](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/player.jpg)
 
----
+The server runs in Docker on your network. It signs viewers in with Discord,
+passes every Plex request and video segment through itself, and keeps each
+room in sync. Plex tokens never reach a viewer's browser.
 
-## I want to…
+## Set up
 
-| | |
+Work through these pages in order. Each one ends with a link to the next.
+
+| Step | Page | What you do |
+|---|---|---|
+| 1 | [Requirements](Requirements) | Check the server, network and bandwidth you need |
+| 2 | [Discord Application Setup](Discord-Application-Setup) | Create the Discord application and enable Activities |
+| 3 | [Plex Setup](Plex-Setup) | Collect the Plex tokens and check Plex's settings |
+| 4 | [HTTPS and Reverse Proxy](HTTPS-and-Reverse-Proxy) | Give the server a public HTTPS address |
+| 5 | [Installation](Installation) | Deploy the container and confirm it works |
+| 6 | [First Launch](First-Launch) | Open the Activity in Discord and invite viewers |
+
+## Configure
+
+| Page | Covers |
 |---|---|
-| **…set this up for the first time** | Start at [Requirements](Requirements), then [Installation](Installation). Budget about an hour, most of it waiting on DNS and Plex. |
-| **…understand the Discord side** | [Discord Application Setup](Discord-Application-Setup) covers creating the app, keeping it private, and the 25-member limit on unverified Activities. |
-| **…just use it** | [Using the Activity](Using-the-Activity) is the end-user guide — controls, subtitles, keyboard shortcuts, phone gestures. |
-| **…fix something** | [Troubleshooting](Troubleshooting), then [FAQ](FAQ). |
-| **…know what a setting does** | [Configuration Reference](Configuration-Reference) documents every environment variable. |
+| [Configuration Reference](Configuration-Reference) | Every setting, with its default |
+| [Streaming and Quality](Streaming-and-Quality) | How streams are made, bitrates, and what each viewer receives |
+| [FFmpeg Engine](FFmpeg-Engine) | Making streams in the container instead of in Plex |
+| [Optional Integrations](Optional-Integrations) | Plex Discover, TMDB, TVDB and Seerr |
+| [VPS Relay](VPS-Relay) | Serving a large room from a VPS |
+| [qBittorrent Manager API](qBittorrent-Manager-API) | Sharing upload bandwidth with qBittorrent |
 
----
+## Use
 
-## What it does
+| Page | Covers |
+|---|---|
+| [Using the Activity](Using-the-Activity) | Browsing, the player, settings and picture-in-picture |
+| [Roles and Permissions](Roles-and-Permissions) | What hosts, co-hosts and viewers can do |
+| [Personal Plex Sync](Personal-Plex-Sync) | Linking a Plex account for history and Watchlist |
+| [Requesting Titles](Requesting-Titles) | Requesting films and seasons through Seerr |
 
-**Synchronized playback.** The host controls one shared timeline. Pause, seek,
-skip intro and next-episode apply to the whole room. The host can grant control
-to co-hosts or hand over the host role entirely, and any viewer can politely ask
-the host to pause or resume.
+## Maintain
 
-**A full Plex browser.** The Plex home screen, your movie and TV libraries,
-unified search across both your library and Plex Discover, and title pages with
-summaries, ratings, cast, versions and track listings.
-
-**Per-viewer audio, subtitles and quality.** Everyone chooses their own audio
-track, subtitles and quality without disturbing anyone else's stream; the
-host's tracks are only where the room starts. Two people
-can watch the same film in different languages, in sync, and one viewer on a
-slow connection or a device that can't decode HEVC gets a stream of their own
-rather than lowering everyone's picture.
-
-**The original picture.** Plex copies the video, HEVC included for the players
-that can decode it, instead of re-encoding it. Direct Stream is on by default.
-
-**Playback quality-of-life.** Skip intro and skip credits, next episode,
-picture-in-picture while you browse, scrub-bar preview thumbnails, volume boost
-to 200% for quiet mixes, and a shared queue.
-
-**Personal Plex sync.** Optionally, each viewer links their own Plex account so
-their watch progress, watched status and Universal Watchlist stay in sync — while
-still streaming from the host's server.
-
-**Requests.** With Seerr connected, request films and seasons you don't own
-without leaving Discord.
-
-**Mobile.** Portrait and landscape layouts, with touch gestures for scrubbing and
-double-tap to skip.
-
----
-
-## Before you get excited
+| Page | Covers |
+|---|---|
+| [Updating and Backups](Updating-and-Backups) | Updating, the data volume, backup and restore |
+| [Local Development](Local-Development) | Running from source and contributing |
+| [Troubleshooting](Troubleshooting) | Symptoms, causes and fixes |
+| [FAQ](FAQ) | Short answers to common questions |
 
 > [!WARNING]
-> This is an experimental, self-hosted project built primarily with AI-assisted
-> tooling. It has not had an external security review. Run it on infrastructure
-> you control, for people you know. Do not expose it as a public service.
-
-Two limits are worth knowing before you invest an evening in setup:
-
-1. **Discord requires HTTPS.** Activities load in an iframe, so a bare
-   `localhost` address will not work. You need a public HTTPS endpoint — a
-   reverse proxy or a Cloudflare Tunnel is fine.
-2. **An unverified Discord app only works in servers with fewer than 25
-   members.** This is Discord's rule, not this project's. See
-   [Discord Application Setup](Discord-Application-Setup#the-25-member-limit) for
-   what it means and how to lift it.
-
----
-
-## Credit and licence
-
-A fork of [ZubyWasTaken/plex-discord-theater](https://github.com/ZubyWasTaken/plex-discord-theater),
-where the project and the bulk of its history come from. Licensed
-[GPL-3.0](https://github.com/MonkeyGoneWIld/plex-discord-theater/blob/main/LICENSE),
-same as upstream.
+> This project was developed primarily with AI-assisted tooling and has not had
+> an external security review. Run it on infrastructure you control, for people
+> you know, and don't offer it as a public service.
