@@ -19,7 +19,9 @@ the same channel joins the same room, and different channels have separate
 rooms.
 
 When `ALLOWED_GUILD_IDS` is set, the Activity works only in the servers it
-lists, and not in DMs.
+lists, and not in DMs. Opened anywhere else, it says that server isn't
+permitted. With `DISCORD_PROXY_AUTH=require` it can't be used outside Discord
+at all.
 
 ### Do viewers need to be in my Discord server?
 
@@ -54,6 +56,20 @@ host seeks, and when the host's own picture stops. A viewer whose picture stops
 buffers on their own screen while everyone else keeps watching, then rejoins
 the room's position. A viewer who is still loading when the room starts joins
 in where the room has reached.
+
+### Does everyone see the same frame when the host pauses?
+
+Yes. A pause is set a fraction of a second ahead, on a frame every player
+reaches before it hears of the pause, and every player stops on that frame.
+The host's picture plays on for that moment after the press, about a third of
+a second in a typical room. Nobody's picture goes back. See
+[Controls for the host and co-hosts](Using-the-Activity#controls-for-the-host-and-co-hosts).
+
+### What happens if the server restarts during a watch party?
+
+The watch party carries on. Every player keeps playing what it already holds,
+reconnects as soon as the server answers, and moves onto a new stream without
+stopping. A server restart needs nothing from anyone in the room.
 
 ### What happens when the host leaves?
 
