@@ -14,6 +14,7 @@ Open it at `http://<your server>:3730`. It works on a phone as well:
 |---|---|
 | [Activity](#activity) | What is playing now? Is everyone watching smoothly? |
 | [History](#history) | What happened in a session, and why? |
+| [Visits](#visits) | Who opened it, who was turned away and why, and who tried without Discord? |
 | [Statistics](#statistics) | How much is watched, by whom, and what does it cost my upload? |
 | [Users and Discord Servers](#users-and-discord-servers) | Who uses it, where, and who may start it? |
 | [Requests](#requests) | What did people ask for? |
@@ -96,7 +97,7 @@ On a phone, **Filters** shows them all.
 
 | Group | Filters |
 |---|---|
-| Session | Date, server or personal chats, user, title type, progress, how it ended |
+| Session | Date, server or personal chats, whether the bot was added to the server, user, title type, progress, how it ended |
 | Playback | Time played, title length, stream, resolution and dynamic range, subtitles |
 | Delivery | Viewers, buffering, errors, data, bitrate, cache effectiveness |
 
@@ -143,6 +144,41 @@ delivered, and each player's sync, buffer and dropped frames.
 - Hatched parts of a viewer's row mean that they were away from Discord, with the Activity
   hidden. Blue stripes mean loading. The key under the rows names each colour.
 
+## Visits
+
+Everyone who opened the Activity, newest first, whether or not they watched something.
+History lists sessions, so somebody who only looked around, or was never let in, is found
+here.
+
+![The Visits page](https://raw.githubusercontent.com/MonkeyGoneWIld/plex-discord-theater/main/docs/screenshots/dashboard-visits.png)
+
+Each visit shows who it was, the Discord server and channel, whether the bot was
+[added to that server](#added-to-a-server-or-only-used-there), how long they stayed, what
+they watched and on which device. The buttons over the list show one kind at a time:
+
+| Result | Meaning |
+|---|---|
+| **Watched** | They came in and watched something |
+| **Did not watch** | They came in and left without watching anything |
+| **Refused** | They were turned away, for example because their server isn't allowed. The message they saw is shown. If your access settings kept them out, **Allow** lets them in from here. |
+| **Error** | Something went wrong before they were in. The message they saw is shown. |
+| **Not completed** | They opened the Activity and left before they were signed in |
+| **Outside Discord** | Somebody requested your server's address without coming through Discord |
+
+- Opening the Activity again within ten minutes counts as the same visit, and so does
+  **Try again**.
+- **Outside Discord** lists addresses instead of users: the IP address, the country if your proxy
+  passes it on, what was requested and with which program. Most of these are automatic scanners, which
+  visit every address on the internet. **Blocked** means that nothing was sent. **Page sent** means
+  that the page was, although it can't start without Discord. To have the server refuse these
+  as well, turn on
+  [Require Discord proxy authentication](Access-Control#accept-only-requests-that-come-through-discord).
+- With that setting on, Discord vouches for every visit. Without it, Theater goes by what the
+  request says about itself, and a name is known only once somebody has signed in.
+- A person's own visits are on their page under **Users** as well.
+- People who joined before this page existed are listed. Those who were turned away before then
+  aren't, because it wasn't recorded.
+
 ## Statistics
 
 Trends for the last day, week, month, year, or a period you choose.
@@ -177,6 +213,29 @@ server. While access is restricted, **Allow** and **Change** are beside each per
 **Allow** or **Remove** beside each server, and **Waiting for access** shows who
 tried in the last 30 days and couldn't. [Access Control](Access-Control) explains
 the choices.
+
+### Added to a server, or only used there
+
+There are two ways to have the bot in Discord. Somebody who manages a server can add it to that
+server. Or people add it to their own account, and can then use it in every server they are in,
+even if the bot was never added there.
+
+**Bot added** and **Bot not added** say which it was. They are beside the server in the live
+Activity page, the history, the visits, the launches and on each person's page. On what is past, they
+say how it was at the time, and not how it is now: if the bot was added to a server in
+December, sessions from November stay **Bot not added**.
+
+On **Discord Servers**, each server also says when the bot was added or removed, and how many
+visits and sessions there were before and after. **Bot in server** filters the history and the
+visits by it.
+
+- The dashboard asks Discord whenever somebody opens the Activity in a server, and every ten minutes. This
+  needs no setting.
+- Discord doesn't tell when the bot was added. The dashboard gives the time it found out, or the
+  two times between which it happened. With a **Discord bot token** under **Settings**, **Access**, it
+  shows the exact time, also for servers it was added to earlier. If the bot was removed and added
+  again before the dashboard kept track of it, only the last time is known.
+- What is older than the first check has no label. The filter calls it **Not recorded**.
 
 ## Requests
 
@@ -236,10 +295,14 @@ data folder:
 - what was played, where in Discord, who hosted it and how it ended,
 - who watched, for how long, on what kind of device, and how well it played,
 - every play, pause, seek and change, with who made it,
-- each launch and each request, and
+- each launch and each request,
+- when the bot was added to a Discord server or removed from it,
+- everyone who opened the Activity, with the message they saw if they were turned away,
+- the IP address and browser of whoever requested the server's address outside Discord, and
 - the server's load and upload.
 
-Discord user IDs and names are part of it. It stays on your server, and nothing is
+Discord user IDs and names are part of it. IP addresses of people who come through Discord
+aren't, because Discord doesn't pass them on. It stays on your server, and nothing is
 sent anywhere. Delete what you no longer need with **Delete old history**.
 
 ## Next

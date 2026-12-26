@@ -95,7 +95,15 @@ Yes, for each server separately, and separately for personal chats.
 
 Yes. Add them under **Additional access for users** and choose the server, or **Every
 server**. Others there can join them. In a server that isn't on your list, it ends after 72 hours and has to be started
-again. You can change this under **Session limit in other servers**.
+again. You can change that, and set limits for personal chats and for single servers too. See
+[How long a session can run](Access-Control#how-long-a-session-can-run).
+
+### Can it be used in a server I haven't added it to?
+
+Yes. Discord lets people add an application to their own account, and use it from there in any server
+and chat. The dashboard shows for each server, session and visit whether the bot was added there at the
+time. See [Added to a server, or only used there](Dashboard#added-to-a-server-or-only-used-there). To
+decide where it can be started, use [Access Control](Access-Control).
 
 ### Do people need permission to join?
 
@@ -219,8 +227,15 @@ tracks for playback. It never changes or deletes files.
 
 ### Why does Plex show the streams under my name?
 
-Theater plays from Plex with your token. Your viewers don't appear there. The dashboard shows who is
-really watching.
+Because its token is from your own account. Give Theater a Plex account of its own, and everything it
+plays is recorded there instead. See
+[Create a Plex account for the bot](Plex-Setup#1-create-a-plex-account-for-the-bot). Your viewers don't
+appear in Plex either way. The dashboard shows who is really watching.
+
+### Why is there no Skip Intro button?
+
+Plex has to have found the intro, and the bot's Plex account has to be in the Plex Home of an owner with
+Plex Pass. See [Skip Intro and Skip Credits](Plex-Setup#skip-intro-and-skip-credits).
 
 ### Can I run two of them?
 
@@ -234,7 +249,8 @@ No. It stays on the server.
 
 ### What is stored about my viewers?
 
-Discord name and ID, what they watched and when, and how well it played. It stays on your server. See
+Discord name and ID, when they opened the Activity, what they watched, and how well it played. It
+stays on your server. See
 [What is recorded](Dashboard#what-is-recorded).
 
 ### Can somebody open my address in a browser and watch?
@@ -242,6 +258,12 @@ Discord name and ID, what they watched and when, and how well it played. It stay
 No. Signing in works only through Discord. You can also have the server refuse every request that
 doesn't come through Discord. See
 [Accept only requests that come through Discord](Access-Control#accept-only-requests-that-come-through-discord).
+The dashboard's [Visits](Dashboard#visits) page lists those who tried.
+
+### Can I see who opened the Activity without watching?
+
+Yes, on the dashboard's [Visits](Dashboard#visits) page. It also shows who was turned away, from which
+Discord server, and the message they saw.
 
 ### Is it secure?
 

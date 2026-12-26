@@ -47,7 +47,8 @@ Each allowed server is set to **Everyone** or to **Selected users**. The list
 belongs to that server only. A person on the list of one server isn't on the list
 of another.
 
-A server set to **Selected users** with an empty list lets nobody start it there.
+A server set to **Selected users** with an empty list lets nobody start it there. It can also
+have a [time limit](#how-long-a-session-can-run) of its own.
 
 With many servers, **Manage users across servers** adds people to several lists at
 once, or removes them.
@@ -66,10 +67,8 @@ server becomes restricted by it.
 You can also do this from the **Users** page, with **Allow** or **Change** beside a
 person.
 
-In a server that isn't on your list, such a session ends after 72 hours, and
-everyone is told that it must be started again. You can change this under
-**Session limit in other servers**. There is no limit in allowed servers and
-personal chats.
+In a server that isn't on your list, such a session has a
+[time limit](#how-long-a-session-can-run).
 
 ## In personal chats
 
@@ -81,6 +80,35 @@ personal chats.
 | **Members of allowed servers** | Offered while **Restrict by server** is on. Whoever can start it in one of your allowed servers. If a server is set to **Selected users**, only those users count. You can add more people to a list below. |
 | **Selected users only** | Only the people on the list below. It is separate from the lists for servers. |
 | **No one** | Nobody |
+
+Whoever starts it can be joined by everyone in the chat. If those people couldn't have
+started it themselves, the session has a time limit.
+
+## How long a session can run
+
+There are three time limits, each set on its own:
+
+| Limit | Default | Applies to |
+|---|---|---|
+| **Session time limit** of a server | Off | A server set to **Selected users**. Each has its own limit, under its list of users. |
+| **Session time limit for these users** | 72 hours | A server that isn't on your list, opened by somebody with additional access |
+| **Session time limit in personal chats** | 24 hours | A personal chat with somebody in it who can't start it there |
+
+When the time is up, everyone in it is told that the session has timed out. Somebody with
+access can start it again right away, and the others can join again.
+
+- **In a server**, the time counts from when the session was started. The server decides which
+  limit it is: in an allowed server, only the server's own limit counts, whoever started it.
+- **In a personal chat**, the time counts from when the first person joined who can't start it
+  there. With only people who can, there is no limit. It begins anew once all the others have
+  been gone for ten minutes.
+- **There is no limit** in allowed servers that are open to everyone, and in personal chats if
+  **Personal chat access** is **Everyone**.
+- If you turn a limit on while people are watching, their time starts at that moment.
+
+To set a server's limit, turn on **Session time limit** under its users, in **Settings**, **Access**, or
+with **Manage access** on the **Discord Servers** page. For the other two, **No limit** turns
+them off.
 
 ## Find an ID
 
